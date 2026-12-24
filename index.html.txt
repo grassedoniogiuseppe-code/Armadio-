@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F5F7" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.JPEG" />
+  <title>Armadio — Stile &amp; Guardaroba</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'apple-sm': '0 2px 10px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02)',
+            'apple-md': '0 8px 28px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02)',
+            'apple-pill': '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06)',
+            'apple-float': '0 20px 44px -12px rgba(0, 0, 0, 0.24)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #F5F5F7;
+      color: #1D1D1F;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    html.dark body {
+      background-color: #0B0B0F;
+      color: #F5F5F7;
+    }
+    .glass-bar {
+      background: rgba(245, 245, 247, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    html.dark .glass-bar {
+      background: rgba(18, 18, 23, 0.84);
+    }
+    .glass-tabbar {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      padding-bottom: env(safe-area-inset-bottom, 8px);
+    }
+    html.dark .glass-tabbar {
+      background: rgba(24, 24, 29, 0.9);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .seg-btn {
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #86868B;
+      background: transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seg-btn-active {
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1D1D1F !important;
+      background-color: #FFFFFF !important;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    html.dark .seg-btn-active {
+      color: #F5F5F7 !important;
+      background-color: #2C2C34 !important;
+    }
+    .seg-btn-sm {
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #86868B;
+      background: transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seg-btn-sm-active {
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1D1D1F !important;
+      background-color: #FFFFFF !important;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    html.dark .seg-btn-sm-active {
+      color: #F5F5F7 !important;
+      background-color: #2C2C34 !important;
+    }
+    .mannequin-canvas {
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F1F2F6 100%);
+    }
+    html.dark .mannequin-canvas {
+      background: radial-gradient(circle at 50% 35%, #23232B 0%, #16161C 100%);
+    }
+    .bg-checkerboard {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #E5E5EA 25%, transparent 25%),
+        linear-gradient(-45deg, #E5E5EA 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E5E5EA 75%),
+        linear-gradient(-45deg, transparent 75%, #E5E5EA 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+    html.dark .bg-checkerboard {
+      background-color: #1C1C22;
+      background-image:
+        linear-gradient(45deg, #2A2A33 25%, transparent 25%),
+        linear-gradient(-45deg, #2A2A33 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2A2A33 75%),
+        linear-gradient(-45deg, transparent 75%, #2A2A33 75%);
+    }
+    @keyframes appleFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-apple {
+      animation: appleFadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 sm:pb-12">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-30 glass-bar border-b border-black/[0.06] dark:border-white/[0.08]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
+      <!-- Brand + Live Season Subtitle -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-[11px] bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] flex items-center justify-center shrink-0 shadow-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5a2 2 0 112 2c0 1.2-2 1.8-2 3m0 0l-8.5 5.2A1.5 1.5 0 004.3 19.5h15.4a1.5 1.5 0 00.8-2.8L12 11.5z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[17px] font-semibold tracking-tight text-[#1D1D1F] dark:text-white leading-tight">Armadio</h1>
+          <p id="header-date-season" class="text-[12px] text-[#86868B] truncate leading-tight mt-0.5">Inverno · Oggi</p>
+        </div>
+      </div>
+
+      <!-- Desktop Segmented Navigation -->
+      <nav class="hidden sm:flex bg-black/[0.05] dark:bg-white/[0.08] p-0.5 rounded-[10px]">
+        <button type="button" onclick="switchTab('home')" id="nav-home-desktop" class="px-3.5 py-1.5 rounded-[8px] text-[13px] font-semibold bg-white dark:bg-[#2C2C34] text-[#1D1D1F] dark:text-white shadow-apple-pill transition-all">
+          Outfit del Giorno
+        </button>
+        <button type="button" onclick="switchTab('lookbook')" id="nav-lookbook-desktop" class="px-3.5 py-1.5 rounded-[8px] text-[13px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+          Lookbook <span id="lookbook-count-badge" class="ml-1 text-[11px] text-[#86868B]">0</span>
+        </button>
+        <button type="button" onclick="switchTab('library')" id="nav-library-desktop" class="px-3.5 py-1.5 rounded-[8px] text-[13px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+          Libreria <span id="wardrobe-count-badge" class="ml-1 text-[11px] text-[#86868B]">21</span>
+        </button>
+      </nav>
+
+      <!-- Theme Toggle + Add Garment CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="cycleThemeMode()" id="theme-toggle-btn" title="Tema (Auto / Chiaro / Scuro)" class="w-9 h-9 rounded-full bg-black/[0.05] dark:bg-white/[0.1] hover:bg-black/[0.09] dark:hover:bg-white/[0.16] text-[14px] flex items-center justify-center transition-all">
+          🌓
+        </button>
+        <button type="button" onclick="openAddModal()" class="flex items-center gap-1.5 bg-[#0071E3] hover:bg-[#0077ED] active:scale-[0.97] text-white text-[13px] font-semibold px-3.5 py-2 rounded-full transition-all shadow-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Aggiungi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-7">
+
+    <!-- ==================== VIEW 1: OUTFIT DEL GIORNO ==================== -->
+    <section id="view-home" class="space-y-5">
+
+      <!-- Apple Weather & Clima Card -->
+      <div class="bg-gradient-to-br from-[#1D1D1F] via-[#2A2A2D] to-[#1D1D1F] dark:from-[#1B1B22] dark:via-[#25252E] dark:to-[#18181F] text-white rounded-[24px] p-4 sm:p-5 shadow-apple-md border border-white/[0.06] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="weather-icon-box" class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-2xl shrink-0 border border-white/10">
+            ❄️
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="weather-temp-display" class="text-[22px] font-semibold tracking-tight leading-none">6°C</span>
+              <span id="weather-title-display" class="text-[14px] font-medium text-white/95">Clima da Calendario</span>
+              <span id="weather-badge" class="text-[10px] font-semibold uppercase tracking-wider bg-white/15 text-white px-2 py-0.5 rounded-full">Auto</span>
+            </div>
+            <p id="weather-advice-display" class="text-[12px] text-white/70 mt-1 leading-snug">3 strati consigliati per la stagione invernale.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" onclick="setWeatherPreset('auto')" id="w-auto" class="px-3 py-1.5 rounded-full text-[12px] font-semibold shrink-0 transition-all bg-white text-[#1D1D1F]">
+            Calendario
+          </button>
+          <button type="button" onclick="setWeatherPreset('freddo')" id="w-freddo" class="px-3 py-1.5 rounded-full text-[12px] font-medium shrink-0 transition-all bg-white/10 text-white/85 hover:bg-white/20">
+            ❄️ Freddo (5°C)
+          </button>
+          <button type="button" onclick="setWeatherPreset('pioggia')" id="w-pioggia" class="px-3 py-1.5 rounded-full text-[12px] font-medium shrink-0 transition-all bg-white/10 text-white/85 hover:bg-white/20">
+            🌧️ Pioggia
+          </button>
+          <button type="button" onclick="setWeatherPreset('fresco')" id="w-fresco" class="px-3 py-1.5 rounded-full text-[12px] font-medium shrink-0 transition-all bg-white/10 text-white/85 hover:bg-white/20">
+            ⛅ Fresco (13°C)
+          </button>
+          <button type="button" onclick="setWeatherPreset('mite')" id="w-mite" class="px-3 py-1.5 rounded-full text-[12px] font-medium shrink-0 transition-all bg-white/10 text-white/85 hover:bg-white/20">
+            🌤️ Mite (20°C)
+          </button>
+          <button type="button" onclick="setWeatherPreset('caldo')" id="w-caldo" class="px-3 py-1.5 rounded-full text-[12px] font-medium shrink-0 transition-all bg-white/10 text-white/85 hover:bg-white/20">
+            ☀️ Caldo (30°C)
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Controls Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- OCCASIONE -->
+        <div class="bg-white dark:bg-[#18181D] rounded-[20px] p-3.5 shadow-apple-sm border border-black/[0.04] dark:border-white/[0.07]">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B]">Occasione</span>
+            <span id="auto-occasion-hint" class="text-[11px] text-[#0071E3] font-medium">Suggerita ora</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 bg-[#F5F5F7] dark:bg-[#111115] p-1 rounded-[12px]">
+            <button type="button" onclick="setOccasion('lavoro')" id="occ-lavoro" class="seg-btn-active py-2 text-center">
+              Lavoro
+            </button>
+            <button type="button" onclick="setOccasion('tempo_libero')" id="occ-tempo_libero" class="seg-btn py-2 text-center">
+              Tempo libero
+            </button>
+            <button type="button" onclick="setOccasion('sera')" id="occ-sera" class="seg-btn py-2 text-center">
+              Sera
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGIONE -->
+        <div class="bg-white dark:bg-[#18181D] rounded-[20px] p-3.5 shadow-apple-sm border border-black/[0.04] dark:border-white/[0.07]">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B]">Stagione</span>
+            <button type="button" onclick="restoreAutoSeason()" id="season-mode-badge" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold hover:underline">
+              Automatica
+            </button>
+          </div>
+          <div class="grid grid-cols-4 gap-1 bg-[#F5F5F7] dark:bg-[#111115] p-1 rounded-[12px]">
+            <button type="button" onclick="setSeason('primavera', false)" id="sea-primavera" class="seg-btn-sm py-2 text-center">Primavera</button>
+            <button type="button" onclick="setSeason('estate', false)" id="sea-estate" class="seg-btn-sm py-2 text-center">Estate</button>
+            <button type="button" onclick="setSeason('autunno', false)" id="sea-autunno" class="seg-btn-sm py-2 text-center">Autunno</button>
+            <button type="button" onclick="setSeason('inverno', false)" id="sea-inverno" class="seg-btn-sm-active py-2 text-center">Inverno</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incompatible Locked Items Warning -->
+      <div id="lock-warning-banner" class="hidden bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-3.5 flex items-center justify-between gap-3 text-[13px] text-amber-950 dark:text-amber-200">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <span id="lock-warning-text">Alcuni capi bloccati non sono compatibili con questa scelta.</span>
+        </div>
+        <button type="button" onclick="unlockIncompatible()" class="shrink-0 bg-amber-950 dark:bg-amber-500 text-white dark:text-black px-3 py-1.5 rounded-full text-[12px] font-medium">
+          Sblocca
+        </button>
+      </div>
+
+      <!-- Header Outfit del Giorno + Controls -->
+      <div class="space-y-3 pt-1">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-[24px] sm:text-[28px] font-bold tracking-tight text-[#1D1D1F] dark:text-white leading-none">Outfit del Giorno</h2>
+            <span id="outfit-score-pill" class="text-[12px] font-semibold bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] px-2.5 py-1 rounded-full leading-none">96%</span>
+          </div>
+        </div>
+
+        <div id="outfit-reasons" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-0.5">
+          <div class="inline-flex items-center bg-black/[0.06] dark:bg-white/[0.08] p-1 rounded-full">
+            <button type="button" onclick="setOutfitViewMode('mannequin')" id="mode-mannequin" class="px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-white dark:bg-[#2C2C34] text-[#1D1D1F] dark:text-white shadow-apple-pill flex items-center gap-1.5 transition-all">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              <span>Manichino</span>
+            </button>
+            <button type="button" onclick="setOutfitViewMode('grid')" id="mode-grid" class="px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white flex items-center gap-1.5 transition-all">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+              </svg>
+              <span>Schede</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="regenerateOutfit()" class="inline-flex items-center gap-1.5 bg-white dark:bg-[#18181D] hover:bg-black/[0.02] dark:hover:bg-white/[0.06] active:scale-[0.97] text-[#1D1D1F] dark:text-white border border-black/[0.09] dark:border-white/[0.1] font-medium text-[13px] px-3.5 py-2 rounded-full shadow-apple-sm transition-all">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              <span>Rigenera</span>
+            </button>
+
+            <button type="button" onclick="openSaveOutfitModal()" class="inline-flex items-center gap-1.5 bg-white dark:bg-[#18181D] hover:bg-black/[0.02] dark:hover:bg-white/[0.06] active:scale-[0.97] text-[#0071E3] border border-[#0071E3]/30 font-semibold text-[13px] px-3.5 py-2 rounded-full shadow-apple-sm transition-all">
+              <span>🔖 Salva outfit</span>
+            </button>
+
+            <button type="button" onclick="wearOutfitToday()" class="inline-flex items-center gap-1.5 bg-[#1D1D1F] dark:bg-white hover:opacity-90 active:scale-[0.97] text-white dark:text-[#1D1D1F] font-semibold text-[13px] px-4 py-2 rounded-full shadow-apple-sm transition-all">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+              <span>Indossa oggi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VISTA A: STUDIO MANICHINO ==================== -->
+      <div id="outfit-mannequin-view" class="bg-white dark:bg-[#18181D] rounded-[28px] shadow-apple-md border border-black/[0.04] dark:border-white/[0.07] overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: Vertical Mannequin Canvas -->
+          <div class="lg:col-span-7 mannequin-canvas p-5 sm:p-8 flex flex-col items-center justify-center relative min-h-[440px] sm:min-h-[500px] border-b lg:border-b-0 lg:border-r border-black/[0.05] dark:border-white/[0.07]">
+            <div class="w-full flex items-center justify-between text-[11px] font-medium text-[#86868B] mb-2">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Tocca uno slot per cambiarlo</span>
+              </span>
+              <span id="proposal-counter-mobile" class="font-semibold text-[#1D1D1F] dark:text-white">Proposta 1/8</span>
+            </div>
+
+            <div id="mannequin-stage" class="w-full max-w-md flex-1 flex flex-col items-center justify-center space-y-2 py-2"></div>
+
+            <div class="w-36 h-2.5 rounded-full bg-black/[0.07] dark:bg-white/[0.06] blur-xs mt-2"></div>
+          </div>
+
+          <!-- Right: Inspector List -->
+          <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between bg-white dark:bg-[#18181D]">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-2 border-b border-black/[0.06] dark:border-white/[0.07]">
+                <h3 class="text-[12px] font-semibold uppercase tracking-wider text-[#86868B]">Capi dell'outfit</h3>
+                <span class="text-[11px] text-[#86868B]">Cambia o blocca</span>
+              </div>
+              <div id="mannequin-inspector-list" class="divide-y divide-black/[0.05] dark:divide-white/[0.06]"></div>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between text-[12px] text-[#86868B]">
+              <span>Tocca un capo per anteprima o cambio</span>
+              <span id="proposal-counter" class="font-semibold text-[#1D1D1F] dark:text-white">1 / 8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VISTA B: GRIGLIA SCHEDE ==================== -->
+      <div id="outfit-grid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="outfit-empty-state" class="hidden bg-white dark:bg-[#18181D] rounded-[28px] p-8 text-center shadow-apple-sm border border-black/[0.04] dark:border-white/[0.07] space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-[#F5F5F7] dark:bg-[#24242C] mx-auto flex items-center justify-center text-xl">🧺</div>
+        <h3 class="font-semibold text-[#1D1D1F] dark:text-white text-[17px]">Capi insufficienti per questa combinazione</h3>
+        <p class="text-[14px] text-[#86868B] max-w-md mx-auto">
+          Controlla la lavanderia nella Libreria oppure aggiungi un nuovo capo adatto a questa stagione e occasione.
+        </p>
+        <div class="pt-2 flex justify-center gap-3">
+          <button type="button" onclick="switchTab('library')" class="px-4 py-2 bg-[#F5F5F7] dark:bg-[#24242C] text-[#1D1D1F] dark:text-white rounded-full text-[13px] font-medium">Apri Libreria</button>
+          <button type="button" onclick="openAddModal()" class="px-4 py-2 bg-[#0071E3] text-white rounded-full text-[13px] font-medium">Aggiungi Capo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LOOKBOOK (OUTFIT SALVATI) ==================== -->
+    <section id="view-lookbook" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-[24px] sm:text-[28px] font-bold tracking-tight text-[#1D1D1F] dark:text-white">Lookbook</h2>
+          <p class="text-[13px] text-[#86868B] mt-0.5">I tuoi abbinamenti preferiti salvati pronti da richiamare</p>
+        </div>
+        <button type="button" onclick="switchTab('home')" class="px-4 py-2 rounded-full bg-[#0071E3] text-white text-[13px] font-semibold">
+          + Crea da Outfit del Giorno
+        </button>
+      </div>
+
+      <div id="lookbook-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIBRERIA ARMADIO ==================== -->
+    <section id="view-library" class="hidden space-y-5">
+
+      <!-- Sub-navigation Capi vs Statistiche & Backup -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center bg-black/[0.06] dark:bg-white/[0.08] p-1 rounded-full">
+          <button type="button" onclick="setLibrarySubView('items')" id="lib-sub-items" class="px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white dark:bg-[#2C2C34] text-[#1D1D1F] dark:text-white shadow-apple-pill transition-all">
+            Capi (<span id="lib-sub-count">21</span>)
+          </button>
+          <button type="button" onclick="setLibrarySubView('stats')" id="lib-sub-stats" class="px-4 py-1.5 rounded-full text-[12px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+            📊 Statistiche &amp; Backup
+          </button>
+        </div>
+
+        <!-- Backup JSON Rapid Controls -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#18181D] border border-black/[0.08] dark:border-white/[0.1] text-[12px] font-semibold text-[#1D1D1F] dark:text-white hover:bg-black/[0.03]">
+            <span>⬇️ Esporta JSON</span>
+          </button>
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#18181D] border border-black/[0.08] dark:border-white/[0.1] text-[12px] font-semibold text-[#0071E3] hover:bg-black/[0.03]">
+            <span>⬆️ Importa</span>
+            <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW A: LISTA CAPI -->
+      <div id="library-items-container" class="space-y-4">
+        <div class="bg-white dark:bg-[#18181D] rounded-[24px] p-4 sm:p-5 shadow-apple-sm border border-black/[0.04] dark:border-white/[0.07] space-y-3.5">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-[#86868B] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input type="text" id="library-search" oninput="renderLibrary()" placeholder="Cerca maglioni blu, chino, camicie..." class="w-full pl-10 pr-4 py-2.5 bg-[#F5F5F7] dark:bg-[#111115] border border-transparent focus:border-[#0071E3]/40 focus:bg-white dark:focus:bg-[#1C1C22] rounded-xl text-[14px] text-[#1D1D1F] dark:text-white placeholder-[#86868B] outline-none transition-all" />
+            </div>
+            <button type="button" onclick="resetLibraryFilters()" class="px-4 py-2 text-[13px] font-medium text-[#0071E3] hover:bg-[#0071E3]/5 rounded-xl transition-colors self-start sm:self-auto">
+              Azzera filtri
+            </button>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-black/[0.05] dark:border-white/[0.07]">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] shrink-0 w-20">Categoria</span>
+              <div class="flex gap-1.5" id="filter-category-chips"></div>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] shrink-0 w-20">Colore</span>
+              <div class="flex gap-1.5" id="filter-color-chips"></div>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] shrink-0 w-20">Stagione</span>
+              <div class="flex gap-1.5" id="filter-season-chips"></div>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] shrink-0 w-20">Occasione</span>
+              <div class="flex gap-1.5" id="filter-occasion-chips"></div>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] shrink-0 w-20">Stato</span>
+              <div class="flex gap-1.5" id="filter-status-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <p id="library-results-label" class="text-[13px] text-[#86868B] font-medium">Mostrando 21 capi</p>
+          <span class="text-[11px] text-[#86868B]">Tocca un capo per anteprima o modifica</span>
+        </div>
+
+        <div id="library-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
+      </div>
+
+      <!-- SUB-VIEW B: STATISTICHE GUARDAROBA -->
+      <div id="library-stats-container" class="hidden space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM TAB BAR ==================== -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 glass-tabbar border-t border-black/[0.08] dark:border-white/[0.08] px-4 pt-2 flex items-center justify-around">
+    <button type="button" onclick="switchTab('home')" id="nav-home-mobile" class="flex flex-col items-center gap-0.5 py-1 px-3 text-[#0071E3]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+      </svg>
+      <span class="text-[10px] font-semibold">Outfit</span>
+    </button>
+
+    <button type="button" onclick="switchTab('lookbook')" id="nav-lookbook-mobile" class="flex flex-col items-center gap-0.5 py-1 px-3 text-[#86868B]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+      </svg>
+      <span class="text-[10px] font-medium">Lookbook (<span id="lookbook-count-mobile">0</span>)</span>
+    </button>
+
+    <button type="button" onclick="switchTab('library')" id="nav-library-mobile" class="flex flex-col items-center gap-0.5 py-1 px-3 text-[#86868B]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+      </svg>
+      <span class="text-[10px] font-medium">Libreria (<span id="wardrobe-count-mobile">21</span>)</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: ANTEPRIMA CAPO DETTAGLIATA ==================== -->
+  <div id="preview-modal" onclick="if(event.target===this) closePreviewModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-[#18181D] rounded-[28px] max-w-md w-full p-5 sm:p-6 shadow-apple-float border border-black/[0.06] dark:border-white/[0.1] animate-apple my-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <span id="prev-category-badge" class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0071E3]/10 text-[#0071E3] mb-1">Categoria</span>
+          <h3 id="prev-title" class="text-[19px] font-bold text-[#1D1D1F] dark:text-white leading-snug">Nome Capo</h3>
+        </div>
+        <button type="button" onclick="closePreviewModal()" aria-label="Chiudi anteprima" class="w-8 h-8 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] hover:bg-black/[0.08] text-[#1D1D1F] dark:text-white flex items-center justify-center text-sm font-medium shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Large Image / Vector Stage -->
+      <div class="relative">
+        <div id="prev-image-stage" class="h-64 sm:h-72 rounded-[22px] bg-[#F5F5F7] dark:bg-[#111115] border border-black/[0.05] dark:border-white/[0.07] flex items-center justify-center p-4 overflow-hidden"></div>
+        <button type="button" onclick="togglePreviewBg()" id="prev-bg-toggle" class="hidden absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/70 text-white backdrop-blur-xs">
+          Sfondo griglia
+        </button>
+      </div>
+
+      <!-- Metadata Pills -->
+      <div class="grid grid-cols-2 gap-2.5 text-[12px]">
+        <div class="bg-[#F5F5F7] dark:bg-[#111115] rounded-2xl p-3">
+          <span class="text-[#86868B] block text-[10px] uppercase font-semibold tracking-wider">Colore</span>
+          <div class="flex items-center gap-2 mt-1">
+            <span id="prev-color-dot" class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"></span>
+            <span id="prev-color-name" class="font-semibold text-[#1D1D1F] dark:text-white truncate">Blu Navy</span>
+          </div>
+        </div>
+        <div class="bg-[#F5F5F7] dark:bg-[#111115] rounded-2xl p-3">
+          <span class="text-[#86868B] block text-[10px] uppercase font-semibold tracking-wider">Stile &amp; Utilizzi</span>
+          <span id="prev-formality" class="font-semibold text-[#1D1D1F] dark:text-white block mt-1 truncate">Smart Casual · 0 usi</span>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-[12px]">
+        <div class="flex flex-wrap items-center gap-1.5" id="prev-seasons-row"></div>
+        <div class="flex flex-wrap items-center gap-1.5" id="prev-occasions-row"></div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="toggleFavoriteFromPreview()" id="prev-fav-btn" class="py-2.5 px-3 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white text-[12px] font-semibold flex items-center justify-center gap-1.5">
+            🤍 Preferito
+          </button>
+          <button type="button" onclick="toggleLaundryFromPreview()" id="prev-laundry-btn" class="py-2.5 px-3 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white text-[12px] font-semibold flex items-center justify-center gap-1.5">
+            ✓ Disponibile
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="editGarmentFromPreview()" class="flex-1 py-2.5 px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-xs">
+            ✏️ Modifica capo
+          </button>
+          <button type="button" onclick="deleteGarmentFromPreview()" title="Elimina capo" class="w-11 h-10 rounded-full bg-red-50 dark:bg-red-950/50 hover:bg-red-100 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AGGIUNGI / MODIFICA CAPO + STUDIO CAMERA ==================== -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-[#18181D] rounded-[28px] max-w-xl w-full p-5 sm:p-6 shadow-apple-float border border-black/[0.06] dark:border-white/[0.1] animate-apple my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <div>
+          <h3 id="form-modal-title" class="text-[18px] font-semibold text-[#1D1D1F] dark:text-white">Aggiungi Capo</h3>
+          <p id="form-modal-subtitle" class="text-[12px] text-[#86868B]">Fotocamera Studio, scontorno bordi e colore automatico</p>
+        </div>
+        <button type="button" onclick="closeAddModal()" aria-label="Chiudi" class="w-8 h-8 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] hover:bg-black/[0.08] text-[#1D1D1F] dark:text-white flex items-center justify-center text-sm font-medium">
+          ✕
+        </button>
+      </div>
+
+      <form id="add-garment-form" onsubmit="handleSaveGarment(event)" class="space-y-4">
+        <div class="bg-[#F5F5F7] dark:bg-[#111115] rounded-2xl p-3.5 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div class="relative shrink-0">
+              <div id="new-garment-preview" onclick="handlePreviewCanvasClick(event)" class="w-32 h-32 rounded-2xl bg-checkerboard border border-black/[0.08] dark:border-white/[0.12] flex items-center justify-center overflow-hidden transition-all"></div>
+              <span id="eyedropper-badge" class="hidden absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#0071E3] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-xs">
+                Tocca un punto
+              </span>
+            </div>
+
+            <div class="flex-1 w-full space-y-2 text-center sm:text-left">
+              <label class="block text-[12px] font-semibold text-[#1D1D1F] dark:text-white">Foto del capo (opzionale)</label>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-[12px] font-semibold px-3.5 py-2 rounded-full transition-colors">
+                  <span>📸 Scatta Foto</span>
+                  <input type="file" id="camera-photo-input" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)" class="hidden" />
+                </label>
+                <label class="cursor-pointer inline-flex items-center gap-1.5 bg-[#0071E3] hover:bg-[#0077ED] text-white text-[12px] font-semibold px-3.5 py-2 rounded-full transition-colors">
+                  <span>🖼️ Da Libreria</span>
+                  <input type="file" id="native-photo-input" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="clearUploadedPhoto()" id="btn-clear-photo" class="hidden text-[12px] font-medium px-3 py-2 rounded-full bg-white dark:bg-[#25252E] text-[#86868B] hover:text-red-600 border border-black/[0.06]">
+                  Rimuovi
+                </button>
+              </div>
+              <p class="text-[11px] text-[#86868B]">Lo scontorno CIE Lab isola il capo, centra il ritaglio e rileva il colore.</p>
+            </div>
+          </div>
+
+          <!-- Controlli Scontorno Avanzato + Anteprima Sfondo -->
+          <div id="cutout-controls" class="hidden pt-3 border-t border-black/[0.08] dark:border-white/[0.08] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#1D1D1F] dark:text-white">Scontorno &amp; Bordi</span>
+              <div class="flex items-center gap-1.5">
+                <div class="bg-black/[0.06] dark:bg-white/[0.08] p-0.5 rounded-full flex items-center">
+                  <button type="button" id="toggle-cutout-btn" onclick="setCutoutPreviewMode(true)" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#2C2C34] text-[#1D1D1F] dark:text-white shadow-apple-pill">
+                    Scontornato
+                  </button>
+                  <button type="button" id="toggle-original-btn" onclick="setCutoutPreviewMode(false)" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#86868B]">
+                    Originale
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sfondo di verifica bordi -->
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-[#86868B]">Sfondo verifica bordi:</span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="setCutoutBackdrop('checker')" id="bg-chk-checker" class="px-2 py-0.5 rounded-full font-semibold bg-[#1D1D1F] text-white">Griglia</button>
+                <button type="button" onclick="setCutoutBackdrop('light')" id="bg-chk-light" class="px-2 py-0.5 rounded-full font-medium bg-white text-[#1D1D1F] border border-black/10">Chiaro</button>
+                <button type="button" onclick="setCutoutBackdrop('dark')" id="bg-chk-dark" class="px-2 py-0.5 rounded-full font-medium bg-[#18181D] text-white border border-white/15">Scuro</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[12px]">
+                  <span class="text-[#86868B]">Sensibilità sfondo</span>
+                  <span id="cutout-tolerance-val" class="font-semibold text-[#1D1D1F] dark:text-white">28</span>
+                </div>
+                <input id="cutout-tolerance" type="range" min="8" max="65" value="28" oninput="onCutoutSliderChange()" class="w-full accent-[#0071E3] cursor-pointer" />
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[12px]">
+                  <span class="text-[#86868B]">Morbidezza bordo</span>
+                  <span id="cutout-feather-val" class="font-semibold text-[#1D1D1F] dark:text-white">2</span>
+                </div>
+                <input id="cutout-feather" type="range" min="0" max="5" value="2" oninput="onCutoutSliderChange()" class="w-full accent-[#0071E3] cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="toggleAutoCropCutout()" id="btn-autocrop" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#0071E3]/10 text-[#0071E3] border border-[#0071E3]/30">
+                ✂️ Auto-centra: ON
+              </button>
+              <button type="button" onclick="detectDominantColorFromCurrentPhoto(true)" class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-white dark:bg-[#25252E] text-[#1D1D1F] dark:text-white border border-black/[0.08]">
+                🎨 Rileva colore
+              </button>
+              <button type="button" onclick="toggleEyedropperMode()" id="btn-eyedropper" class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-white dark:bg-[#25252E] text-[#1D1D1F] dark:text-white border border-black/[0.08]">
+                💧 Contagocce
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-medium text-[#86868B] mb-1">Nome del capo</label>
+          <input type="text" id="form-nome" required placeholder="Es. Maglione trecce crema" class="w-full px-3.5 py-2.5 bg-[#F5F5F7] dark:bg-[#111115] rounded-xl text-[14px] text-[#1D1D1F] dark:text-white outline-none focus:ring-2 focus:ring-[#0071E3]/30" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-medium text-[#86868B] mb-1">Categoria</label>
+            <select id="form-categoria" onchange="updateSubtypeOptions(); updatePreviewIcon();" class="w-full px-3 py-2.5 bg-[#F5F5F7] dark:bg-[#111115] rounded-xl text-[14px] text-[#1D1D1F] dark:text-white outline-none">
+              <option value="base">Base (Strato 1)</option>
+              <option value="mid">Maglione / Felpa (Strato 2)</option>
+              <option value="bottom">Pantaloni (Bottom)</option>
+              <option value="outer">Capospalla (Strato 3)</option>
+              <option value="scarpe">Scarpe</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-[#86868B] mb-1">Modello</label>
+            <select id="form-sottotipo" onchange="updatePreviewIcon()" class="w-full px-3 py-2.5 bg-[#F5F5F7] dark:bg-[#111115] rounded-xl text-[14px] text-[#1D1D1F] dark:text-white outline-none"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-[12px] font-medium text-[#86868B]">Colore</label>
+              <span id="auto-color-badge" class="hidden text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">Auto</span>
+            </div>
+            <div class="flex items-center gap-2 bg-[#F5F5F7] dark:bg-[#111115] px-2.5 py-1.5 rounded-xl">
+              <input type="color" id="form-hex" value="#1E3A5F" onchange="onManualHexChange(this.value)" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent" />
+              <input type="text" id="form-colore-nome" placeholder="Blu Navy" class="w-full bg-transparent text-[13px] text-[#1D1D1F] dark:text-white outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-[#86868B] mb-1">Famiglia colore</label>
+            <select id="form-colore-famiglia" class="w-full px-3 py-2.5 bg-[#F5F5F7] dark:bg-[#111115] rounded-xl text-[13px] text-[#1D1D1F] dark:text-white outline-none">
+              <option value="neutro_scuro">Neutro Scuro</option>
+              <option value="neutro_chiaro">Neutro Chiaro</option>
+              <option value="accento">Colorato / Accento</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-[#86868B] mb-1">Formalità</label>
+            <select id="form-formalita" class="w-full px-3 py-2.5 bg-[#F5F5F7] dark:bg-[#111115] rounded-xl text-[13px] text-[#1D1D1F] dark:text-white outline-none">
+              <option value="1">1 — Sportivo</option>
+              <option value="2">2 — Casual</option>
+              <option value="3" selected>3 — Smart Casual</option>
+              <option value="4">4 — Elegante</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-medium text-[#86868B] mb-1.5">Stagioni</label>
+          <div id="form-stagioni-chips" class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[12px] font-medium cursor-pointer">
+              <input type="checkbox" value="primavera" checked class="accent-[#0071E3]" /> Primavera
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[12px] font-medium cursor-pointer">
+              <input type="checkbox" value="estate" class="accent-[#0071E3]" /> Estate
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[12px] font-medium cursor-pointer">
+              <input type="checkbox" value="autunno" checked class="accent-[#0071E3]" /> Autunno
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[12px] font-medium cursor-pointer">
+              <input type="checkbox" value="inverno" checked class="accent-[#0071E3]" /> Inverno
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-medium text-[#86868B] mb-1.5">Occasioni d'uso</label>
+          <div class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[12px] font-medium cursor-pointer">
+              <input type="checkbox" name="form-occasioni" value="lavoro" checked class="accent-[#0071E3]" /> Lavoro
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[12px] font-medium cursor-pointer">
+              <input type="checkbox" name="form-occasioni" value="tempo_libero" checked class="accent-[#0071E3]" /> Tempo libero
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[12px] font-medium cursor-pointer">
+              <input type="checkbox" name="form-occasioni" value="sera" class="accent-[#0071E3]" /> Sera
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white text-[13px] font-medium">
+            Annulla
+          </button>
+          <button type="submit" id="form-submit-btn" class="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[13px] font-semibold">
+            Salva nell'armadio
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SCEGLI CAPO PER SLOT MANICHINO ==================== -->
+  <div id="slot-picker-modal" onclick="if(event.target===this) closeSlotPicker()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#18181D] rounded-[26px] max-w-md w-full p-5 shadow-apple-float border border-black/[0.06] dark:border-white/[0.1] animate-apple max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <div>
+          <h3 id="slot-picker-title" class="text-[17px] font-semibold text-[#1D1D1F] dark:text-white">Scegli capo</h3>
+          <p class="text-[12px] text-[#86868B]">Seleziona un capo disponibile per questo strato</p>
+        </div>
+        <button type="button" onclick="closeSlotPicker()" class="w-8 h-8 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white flex items-center justify-center text-sm">
+          ✕
+        </button>
+      </div>
+      <div id="slot-picker-list" class="overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SALVA OUTFIT NEL LOOKBOOK ==================== -->
+  <div id="save-outfit-modal" onclick="if(event.target===this) closeSaveOutfitModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#18181D] rounded-[26px] max-w-sm w-full p-5 shadow-apple-float border border-black/[0.06] dark:border-white/[0.1] animate-apple space-y-4">
+      <div>
+        <h3 class="text-[17px] font-semibold text-[#1D1D1F] dark:text-white">Salva nel Lookbook</h3>
+        <p class="text-[12px] text-[#86868B] mt-0.5">Dai un nome a questo abbinamento per ritrovarlo subito</p>
+      </div>
+      <form onsubmit="handleSaveOutfitToLookbook(event)" class="space-y-3">
+        <input type="text" id="lookbook-name-input" required placeholder="Es. Ufficio venerdì, Cena fuori..." class="w-full px-3.5 py-2.5 bg-[#F5F5F7] dark:bg-[#111115] rounded-xl text-[14px] text-[#1D1D1F] dark:text-white outline-none focus:ring-2 focus:ring-[#0071E3]/30" />
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeSaveOutfitModal()" class="py-2.5 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white text-[13px] font-medium">
+            Annulla
+          </button>
+          <button type="submit" class="py-2.5 rounded-full bg-[#0071E3] text-white text-[13px] font-semibold">
+            Salva
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFERMA ELIMINAZIONE CAPO ==================== -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#18181D] rounded-[26px] max-w-xs w-full p-5 shadow-apple-float border border-black/[0.06] dark:border-white/[0.1] text-center space-y-4 animate-apple">
+      <div class="w-11 h-11 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 mx-auto flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-[17px] font-semibold text-[#1D1D1F] dark:text-white">Eliminare questo capo?</h3>
+        <p id="delete-modal-name" class="text-[13px] text-[#86868B] mt-1">Questa azione rimuoverà definitivamente il capo dal tuo armadio.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeDeleteModal()" class="py-2.5 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white text-[13px] font-medium">
+          Annulla
+        </button>
+        <button type="button" onclick="confirmDeleteGarment()" class="py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-[13px] font-semibold">
+          Elimina
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] bg-[#1D1D1F]/95 dark:bg-white/95 backdrop-blur-md text-white dark:text-[#1D1D1F] text-[13px] font-medium px-4 py-2.5 rounded-full shadow-apple-float flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-2">
+    <span id="toast-icon">✓</span>
+    <span id="toast-msg">Azione completata</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ARCHIVIO INIZIALE (21 CAPI) E CHIAVI STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'il_mio_armadio_apple_v3';
+    const LOOKBOOK_KEY = 'il_mio_armadio_lookbook_v1';
+    const THEME_KEY = 'il_mio_armadio_theme_v1';
+
+    const DEFAULT_WARDROBE = [
+      { id: 'c1', nome: 'T-shirt Bianca Cotone Pesante', categoria: 'base', strato: 1, sottotipo: 'tshirt', coloreNome: 'Bianco Ottico', hex: '#F8FAFC', coloreFamiglia: 'neutro_chiaro', stagioni: ['primavera', 'estate', 'autunno', 'inverno'], formalita: 2, occasioni: ['lavoro', 'tempo_libero'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c2', nome: 'Camicia Oxford Azzurro Cielo', categoria: 'base', strato: 1, sottotipo: 'camicia', coloreNome: 'Azzurro', hex: '#BAE6FD', coloreFamiglia: 'neutro_chiaro', stagioni: ['primavera', 'autunno', 'inverno'], formalita: 3, occasioni: ['lavoro', 'sera'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c3', nome: 'Camicia Bianca Popeline', categoria: 'base', strato: 1, sottotipo: 'camicia', coloreNome: 'Bianco', hex: '#FFFFFF', coloreFamiglia: 'neutro_chiaro', stagioni: ['primavera', 'estate', 'autunno', 'inverno'], formalita: 4, occasioni: ['lavoro', 'sera'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c4', nome: 'Dolcevita Fine Nero Merino', categoria: 'base', strato: 1, sottotipo: 'dolcevita', coloreNome: 'Nero', hex: '#1D1D1F', coloreFamiglia: 'neutro_scuro', stagioni: ['autunno', 'inverno'], formalita: 3, occasioni: ['lavoro', 'sera'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c5', nome: 'Polo Lino Sabbia', categoria: 'base', strato: 1, sottotipo: 'polo', coloreNome: 'Beige Sabbia', hex: '#E7DCC8', coloreFamiglia: 'neutro_chiaro', stagioni: ['primavera', 'estate'], formalita: 3, occasioni: ['lavoro', 'tempo_libero', 'sera'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c6', nome: 'T-shirt Verde Salvia', categoria: 'base', strato: 1, sottotipo: 'tshirt', coloreNome: 'Verde Salvia', hex: '#7C9082', coloreFamiglia: 'accento', stagioni: ['primavera', 'estate'], formalita: 2, occasioni: ['tempo_libero'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+
+      { id: 'c7', nome: 'Maglione Girocollo Blu Navy', categoria: 'mid', strato: 2, sottotipo: 'maglione', coloreNome: 'Blu Navy', hex: '#1E3A5F', coloreFamiglia: 'neutro_scuro', stagioni: ['autunno', 'inverno', 'primavera'], formalita: 3, occasioni: ['lavoro', 'tempo_libero', 'sera'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c8', nome: 'Maglione Lana Bordeaux', categoria: 'mid', strato: 2, sottotipo: 'maglione', coloreNome: 'Bordeaux', hex: '#7F1D1D', coloreFamiglia: 'accento', stagioni: ['autunno', 'inverno'], formalita: 3, occasioni: ['lavoro', 'sera'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c9', nome: 'Felpa Cappuccio Grigio Melange', categoria: 'mid', strato: 2, sottotipo: 'felpa_cappuccio', coloreNome: 'Grigio Chiaro', hex: '#CBD5E1', coloreFamiglia: 'neutro_chiaro', stagioni: ['autunno', 'inverno', 'primavera'], formalita: 1, occasioni: ['tempo_libero'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c10', nome: 'Cardigan Lana Cammello', categoria: 'mid', strato: 2, sottotipo: 'cardigan', coloreNome: 'Cammello', hex: '#C29B61', coloreFamiglia: 'neutro_chiaro', stagioni: ['autunno', 'inverno', 'primavera'], formalita: 3, occasioni: ['lavoro', 'tempo_libero'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+
+      { id: 'c11', nome: 'Pantaloni Chino Beige Chiaro', categoria: 'bottom', strato: 0, sottotipo: 'chino', coloreNome: 'Beige', hex: '#E5DEC9', coloreFamiglia: 'neutro_chiaro', stagioni: ['primavera', 'estate', 'autunno', 'inverno'], formalita: 3, occasioni: ['lavoro', 'tempo_libero', 'sera'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c12', nome: 'Jeans Slim Indigo Scuro', categoria: 'bottom', strato: 0, sottotipo: 'jeans', coloreNome: 'Blu Indigo', hex: '#1E293B', coloreFamiglia: 'neutro_scuro', stagioni: ['primavera', 'autunno', 'inverno'], formalita: 2, occasioni: ['lavoro', 'tempo_libero', 'sera'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c13', nome: 'Pantaloni Sartoriali Antracite', categoria: 'bottom', strato: 0, sottotipo: 'sartoriale', coloreNome: 'Grigio Antracite', hex: '#334155', coloreFamiglia: 'neutro_scuro', stagioni: ['autunno', 'inverno', 'primavera'], formalita: 4, occasioni: ['lavoro', 'sera'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c14', nome: 'Bermuda Lino Bianco Panna', categoria: 'bottom', strato: 0, sottotipo: 'shorts', coloreNome: 'Panna', hex: '#F5F5DC', coloreFamiglia: 'neutro_chiaro', stagioni: ['estate'], formalita: 2, occasioni: ['tempo_libero', 'sera'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c15', nome: 'Joggers Cotone Nero', categoria: 'bottom', strato: 0, sottotipo: 'tuta', coloreNome: 'Nero', hex: '#18181B', coloreFamiglia: 'neutro_scuro', stagioni: ['autunno', 'inverno', 'primavera'], formalita: 1, occasioni: ['tempo_libero'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+
+      { id: 'c16', nome: 'Cappotto Lana Blu Notte', categoria: 'outer', strato: 3, sottotipo: 'cappotto', coloreNome: 'Blu Notte', hex: '#0F172A', coloreFamiglia: 'neutro_scuro', stagioni: ['inverno', 'autunno'], formalita: 4, occasioni: ['lavoro', 'sera'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c17', nome: 'Piumino Leggero Verde Oliva', categoria: 'outer', strato: 3, sottotipo: 'piumino', coloreNome: 'Verde Oliva', hex: '#3F4E3C', coloreFamiglia: 'accento', stagioni: ['inverno', 'autunno'], formalita: 2, occasioni: ['lavoro', 'tempo_libero'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c18', nome: 'Giacca Overshirt Sabbia', categoria: 'outer', strato: 3, sottotipo: 'giacca', coloreNome: 'Sabbia', hex: '#D6C7B2', coloreFamiglia: 'neutro_chiaro', stagioni: ['primavera', 'autunno'], formalita: 2, occasioni: ['lavoro', 'tempo_libero', 'sera'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 },
+
+      { id: 'c19', nome: 'Sneakers Pelle Bianca Minimal', categoria: 'scarpe', strato: 0, sottotipo: 'sneakers', coloreNome: 'Bianco', hex: '#FFFFFF', coloreFamiglia: 'neutro_chiaro', stagioni: ['primavera', 'estate', 'autunno', 'inverno'], formalita: 2, occasioni: ['lavoro', 'tempo_libero', 'sera'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c20', nome: 'Chelsea Boots Scamosciati Marrone', categoria: 'scarpe', strato: 0, sottotipo: 'stivaletti', coloreNome: 'Marrone Scuro', hex: '#4A3222', coloreFamiglia: 'neutro_scuro', stagioni: ['autunno', 'inverno', 'primavera'], formalita: 3, occasioni: ['lavoro', 'sera'], pulito: true, preferito: true, ultimoUtilizzo: null, utilizziCount: 0 },
+      { id: 'c21', nome: 'Mocassini Scamosciati Sabbia', categoria: 'scarpe', strato: 0, sottotipo: 'mocassini', coloreNome: 'Sabbia', hex: '#D2B48C', coloreFamiglia: 'neutro_chiaro', stagioni: ['primavera', 'estate'], formalita: 3, occasioni: ['lavoro', 'tempo_libero', 'sera'], pulito: true, preferito: false, ultimoUtilizzo: null, utilizziCount: 0 }
+    ];
+
+    // =========================================================================
+    // 2. STATO APPLICATIVO
+    // =========================================================================
+    let wardrobe = [];
+    let lookbook = [];
+    let themeMode = 'auto'; // 'auto' | 'light' | 'dark'
+    let currentTab = 'home';
+    let librarySubView = 'items';
+    let currentSeason = 'inverno';
+    let isSeasonManual = false;
+    let currentOccasion = 'lavoro';
+    let currentWeather = 'auto';
+    let outfitViewMode = 'mannequin';
+
+    let pendingDeleteId = null;
+    let previewGarmentId = null;
+    let previewCheckerBg = false;
+    let editingGarmentId = null;
+
+    let lockedSlots = { base: null, mid: null, bottom: null, outer: null, scarpe: null };
+    let topOutfits = [];
+    let currentOutfitIndex = 0;
+
+    let libFilters = { categoria: 'tutti', colore: 'tutti', stagione: 'tutte', occasion: 'tutte', stato: 'tutti' };
+
+    // Foto, scontorno e colore
+    let tempUploadedPhoto = null;
+    let originalPhotoDataUrl = null;
+    let cutoutPhotoDataUrl = null;
+    let autoCropEnabled = true;
+    let eyedropperActive = false;
+    let cutoutBackdrop = 'checker';
+
+    const WEATHER_PRESETS = {
+      auto: { id: 'auto', label: 'Clima da Calendario', temp: null, icon: '📅', advice: 'Abbinamento sincronizzato con la stagione corrente.' },
+      freddo: { id: 'freddo', label: 'Freddo intenso', temp: '5°C', icon: '❄️', effectiveSeason: 'inverno', advice: '3 strati obbligatori: base, maglione caldo e cappotto o piumino.' },
+      pioggia: { id: 'pioggia', label: 'Pioggia', temp: '11°C', icon: '🌧️', effectiveSeason: 'autunno', advice: 'Priorità a giacche/piumini antipioggia e scarpe chiuse evitando camoscio.' },
+      fresco: { id: 'fresco', label: 'Fresco / Nuvoloso', temp: '13°C', icon: '⛅', effectiveSeason: 'autunno', advice: 'Layering leggero con maglione o cardigan e giacca esterna.' },
+      mite: { id: 'mite', label: 'Soleggiato / Mite', temp: '20°C', icon: '🌤️', effectiveSeason: 'primavera', advice: 'Strato base traspirante con eventuale strato leggero.' },
+      caldo: { id: 'caldo', label: 'Caldo estivo', temp: '30°C', icon: '☀️', effectiveSeason: 'estate', advice: 'Solo capi leggeri e traspiranti senza capispalla.' }
+    };
+
+    const CATEGORY_LABELS = {
+      base: 'Base (Strato 1)',
+      mid: 'Maglione / Felpa',
+      bottom: 'Pantaloni',
+      outer: 'Capospalla',
+      scarpe: 'Scarpe'
+    };
+
+    const FORMALITY_LABELS = {
+      1: 'Sportivo',
+      2: 'Casual',
+      3: 'Smart Casual',
+      4: 'Elegante'
+    };
+
+    // =========================================================================
+    // 3. TEMA DARK MODE iOS (AUTO / CHIARO / SCURO)
+    // =========================================================================
+    function applyTheme() {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const shouldBeDark = themeMode === 'dark' || (themeMode === 'auto' && prefersDark);
+      const html = document.documentElement;
+      const meta = document.getElementById('meta-theme-color');
+      const btn = document.getElementById('theme-toggle-btn');
+
+      if (shouldBeDark) {
+        html.classList.add('dark');
+        if (meta) meta.setAttribute('content', '#0B0B0F');
+      } else {
+        html.classList.remove('dark');
+        if (meta) meta.setAttribute('content', '#F5F5F7');
+      }
+
+      if (btn) {
+        btn.textContent = themeMode === 'auto' ? '🌓' : (themeMode === 'dark' ? '🌙' : '☀️');
+      }
+    }
+
+    function cycleThemeMode() {
+      const order = ['auto', 'light', 'dark'];
+      themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+      try { localStorage.setItem(THEME_KEY, themeMode); } catch (e) {}
+      applyTheme();
+      const labels = { auto: 'Tema Automatico iOS', light: 'Tema Chiaro', dark: 'Tema Scuro' };
+      showToast(themeMode === 'dark' ? '🌙' : (themeMode === 'light' ? '☀️' : '🌓'), labels[themeMode]);
+    }
+
+    // =========================================================================
+    // 4. RILEVAMENTO DETERMINISTICO STAGIONE & OCCASIONE
+    // =========================================================================
+    function getStagioneCorrente(now = new Date()) {
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      if ((month === 12 && day >= 21) || month === 1 || month === 2 || (month === 3 && day <= 20)) return 'inverno';
+      if ((month === 3 && day >= 21) || month === 4 || month === 5 || (month === 6 && day <= 20)) return 'primavera';
+      if ((month === 6 && day >= 21) || month === 7 || month === 8 || (month === 9 && day <= 22)) return 'estate';
+      return 'autunno';
+    }
+
+    function detectSmartOccasion(now = new Date()) {
+      const dayOfWeek = now.getDay();
+      const hour = now.getHours();
+      if (hour >= 18) return 'sera';
+      if (dayOfWeek === 0 || dayOfWeek === 6) return 'tempo_libero';
+      if (hour >= 7 && hour <= 17) return 'lavoro';
+      return 'tempo_libero';
+    }
+
+    function formatItalianDate(now = new Date()) {
+      const mesi = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+      return `${now.getDate()} ${mesi[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    // =========================================================================
+    // 5. ILLUSTRAZIONI VETTORIALI STUDIO
+    // =========================================================================
+    function getGarmentSVG(item, sizeClass = 'w-20 h-20') {
+      if (item.fotoUrl) {
+        return `<img src="${item.fotoUrl}" alt="${escapeHtml(item.nome)}" class="${sizeClass} object-contain drop-shadow-sm" />`;
+      }
+
+      const fill = item.hex || '#334155';
+      const isLight = ['#FFFFFF', '#F8FAFC', '#F5F5DC', '#E5DEC9', '#E7DCC8', '#BAE6FD', '#CBD5E1', '#D6C7B2', '#D2B48C'].includes(fill.toUpperCase());
+      const stroke = isLight ? '#CBD5E1' : 'rgba(255,255,255,0.22)';
+      const detail = isLight ? '#94A3B8' : 'rgba(255,255,255,0.32)';
+
+      switch (item.sottotipo) {
+        case 'camicia':
+        case 'polo':
+          return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+            <path d="M32 18L14 30L22 46L30 40V84H70V40L78 46L86 30L68 18L58 24C53 27 47 27 42 24L32 18Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M38 19L50 31L62 19" stroke="${detail}" stroke-width="2" stroke-linecap="round"/>
+            <line x1="50" y1="31" x2="50" y2="83" stroke="${detail}" stroke-width="1.5" stroke-dasharray="2 4"/>
+          </svg>`;
+        case 'dolcevita':
+          return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+            <rect x="41" y="10" width="18" height="10" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+            <path d="M33 20L13 33L21 48L30 41V85H70V41L79 48L87 33L67 20H33Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          </svg>`;
+        case 'maglione':
+        case 'cardigan':
+        case 'felpa_cappuccio':
+          return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+            <path d="M31 18L11 34L20 50L29 42V85H71V42L80 50L89 34L69 18C63 25 37 25 31 18Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="29" y="78" width="42" height="7" rx="2" fill="black" fill-opacity="0.14"/>
+            ${item.sottotipo === 'cardigan' ? `<line x1="50" y1="24" x2="50" y2="84" stroke="${detail}" stroke-width="2"/>` : ''}
+            ${item.sottotipo === 'felpa_cappuccio' ? `<path d="M36 18C36 10 64 10 64 18" stroke="${stroke}" stroke-width="3"/>` : ''}
+          </svg>`;
+        case 'cappotto':
+        case 'piumino':
+        case 'giacca':
+          return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+            <path d="M29 15L10 32L19 52L28 44V90H48V34H52V90H72V44L81 52L90 32L71 15L58 22H42L29 15Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M36 17L48 34M64 17L52 34" stroke="${detail}" stroke-width="2"/>
+            ${item.sottotipo === 'piumino' ? `<path d="M28 46H72M28 60H72M28 74H72" stroke="${detail}" stroke-width="1.3"/>` : ''}
+          </svg>`;
+        case 'shorts':
+          return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+            <path d="M28 20H72L78 58H54L50 42L46 58H22L28 20Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="28" y1="27" x2="72" y2="27" stroke="${detail}" stroke-width="1.5"/>
+          </svg>`;
+        case 'chino':
+        case 'jeans':
+        case 'sartoriale':
+        case 'tuta':
+          return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+            <path d="M30 14H70L75 90H56L50 42L44 90H25L30 14Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="30" y1="21" x2="70" y2="21" stroke="${detail}" stroke-width="1.5"/>
+            <line x1="50" y1="21" x2="50" y2="38" stroke="${detail}" stroke-width="1.5"/>
+          </svg>`;
+        default:
+          return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+            <path d="M20 56C20 46 28 38 38 38H48L58 48H76C83 48 88 53 88 60V68H18V60C18 58 19 57 20 56Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="17" y="67" width="72" height="7" rx="3.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <line x1="46" y1="44" x2="54" y2="44" stroke="${detail}" stroke-width="2" stroke-linecap="round"/>
+          </svg>`;
+      }
+    }
+
+    // =========================================================================
+    // 6. ALGORITMO DI ABBINAMENTO E OUTFIT
+    // =========================================================================
+    function generateOutfits() {
+      const cleanItems = wardrobe.filter(item => item.pulito);
+      const seasonCompatible = cleanItems.filter(item => item.stagioni.includes(currentSeason));
+
+      const warningBanner = document.getElementById('lock-warning-banner');
+      let hasIncompatibleLock = false;
+      Object.keys(lockedSlots).forEach(slot => {
+        const lockedId = lockedSlots[slot];
+        if (!lockedId) return;
+        const item = wardrobe.find(w => w.id === lockedId);
+        if (!item || !item.pulito || !item.stagioni.includes(currentSeason) || !item.occasioni.includes(currentOccasion)) {
+          hasIncompatibleLock = true;
+        }
+      });
+      if (hasIncompatibleLock) warningBanner.classList.remove('hidden');
+      else warningBanner.classList.add('hidden');
+
+      const poolByCat = (cat) => {
+        const lockedId = lockedSlots[cat];
+        if (lockedId) {
+          const lockedItem = wardrobe.find(w => w.id === lockedId);
+          if (lockedItem) return [lockedItem];
+        }
+        const strict = seasonCompatible.filter(i => i.categoria === cat && i.occasioni.includes(currentOccasion));
+        if (strict.length > 0) return strict;
+        return seasonCompatible.filter(i => i.categoria === cat);
+      };
+
+      const bases = poolByCat('base');
+      const mids = poolByCat('mid');
+      const bottoms = poolByCat('bottom');
+      const outers = poolByCat('outer');
+      const shoes = poolByCat('scarpe');
+
+      const emptyState = document.getElementById('outfit-empty-state');
+      const mannequinView = document.getElementById('outfit-mannequin-view');
+      const gridView = document.getElementById('outfit-grid');
+
+      if (bases.length === 0 || bottoms.length === 0 || shoes.length === 0) {
+        emptyState.classList.remove('hidden');
+        mannequinView.classList.add('hidden');
+        gridView.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      setOutfitViewMode(outfitViewMode, false);
+
+      const requireMid = currentSeason === 'inverno' || currentWeather === 'freddo' || currentWeather === 'fresco';
+      const allowMid = currentSeason !== 'estate' && currentWeather !== 'caldo';
+      const requireOuter = currentSeason === 'inverno' || currentWeather === 'freddo' || currentWeather === 'pioggia';
+      const allowOuter = currentSeason !== 'estate' && currentWeather !== 'caldo';
+
+      const candidates = [];
+
+      for (let i = 0; i < 65; i++) {
+        const base = bases[Math.floor(Math.random() * bases.length)];
+        const bottom = bottoms[Math.floor(Math.random() * bottoms.length)];
+        const scarpe = shoes[Math.floor(Math.random() * shoes.length)];
+
+        let mid = null;
+        if (lockedSlots.mid) {
+          mid = mids[0] || null;
+        } else if (mids.length > 0 && (requireMid || (allowMid && Math.random() > 0.35))) {
+          mid = mids[Math.floor(Math.random() * mids.length)];
+        }
+
+        let outer = null;
+        if (lockedSlots.outer) {
+          outer = outers[0] || null;
+        } else if (outers.length > 0 && (requireOuter || (allowOuter && Math.random() > 0.4))) {
+          outer = outers[Math.floor(Math.random() * outers.length)];
+        }
+
+        const key = [base.id, mid ? mid.id : '-', bottom.id, outer ? outer.id : '-', scarpe.id].join('|');
+        if (candidates.some(c => c.key === key)) continue;
+
+        const scored = scoreOutfit({ base, mid, bottom, outer, scarpe });
+        candidates.push({
+          key,
+          items: { base, mid, bottom, outer, scarpe },
+          score: scored.score,
+          reasons: scored.reasons
+        });
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+      topOutfits = candidates.slice(0, 8);
+      currentOutfitIndex = 0;
+      renderCurrentOutfit();
+    }
+
+    function scoreOutfit(outfit) {
+      let score = 82;
+      const reasons = [];
+      const activeItems = [outfit.base, outfit.mid, outfit.bottom, outfit.outer, outfit.scarpe].filter(Boolean);
+
+      const formalValues = activeItems.map(i => i.formalita);
+      const spread = Math.max(...formalValues) - Math.min(...formalValues);
+      if (spread <= 1) {
+        score += 10;
+        reasons.push('Stile coerente');
+      } else if (spread >= 3) {
+        score -= 22;
+      }
+
+      const accents = activeItems.filter(i => i.coloreFamiglia === 'accento');
+      if (accents.length > 1) {
+        score -= 25;
+      } else if (accents.length === 1) {
+        score += 5;
+        reasons.push('Accento colore bilanciato');
+      }
+
+      const topVisual = outfit.mid || outfit.base;
+      if (topVisual.coloreFamiglia !== outfit.bottom.coloreFamiglia) {
+        score += 8;
+        reasons.push('Contrasto cromatico');
+      }
+
+      if (currentOccasion === 'lavoro') {
+        if (outfit.base.sottotipo === 'camicia' || outfit.base.sottotipo === 'dolcevita') {
+          score += 6;
+          reasons.push("Adatto all'ufficio");
+        }
+        if (outfit.scarpe.formalita < 2) score -= 20;
+      } else if (currentOccasion === 'tempo_libero') {
+        if (outfit.bottom.formalita <= 2) {
+          score += 6;
+          reasons.push('Comfort quotidiano');
+        }
+      } else if (currentOccasion === 'sera') {
+        if (activeItems.some(i => i.coloreFamiglia === 'neutro_scuro')) {
+          score += 6;
+          reasons.push('Palette serale');
+        }
+      }
+
+      if (currentWeather === 'pioggia') {
+        if (outfit.scarpe.nome.toLowerCase().includes('scamosciat')) score -= 30;
+        else reasons.push('Calzature anti-pioggia');
+        if (outfit.outer && outfit.outer.sottotipo === 'piumino') score += 8;
+      }
+
+      if (activeItems.some(i => i.preferito)) score += 3;
+      const now = Date.now();
+      const threeDays = 3 * 24 * 60 * 60 * 1000;
+      [outfit.base, outfit.mid, outfit.bottom].filter(Boolean).forEach(item => {
+        if (item.ultimoUtilizzo && (now - item.ultimoUtilizzo) < threeDays) score -= 18;
+      });
+
+      const clamped = Math.max(62, Math.min(99, score));
+      if (reasons.length === 0) reasons.push('Abbinamento equilibrato');
+      return { score: clamped, reasons: reasons.slice(0, 3) };
+    }
+
+    function renderCurrentOutfit() {
+      if (topOutfits.length === 0) return;
+      const current = topOutfits[currentOutfitIndex] || topOutfits[0];
+      const { base, mid, bottom, outer, scarpe } = current.items;
+
+      document.getElementById('outfit-score-pill').textContent = `${current.score}%`;
+      document.getElementById('proposal-counter').textContent = `${currentOutfitIndex + 1} / ${topOutfits.length}`;
+      document.getElementById('proposal-counter-mobile').textContent = `Proposta ${currentOutfitIndex + 1}/${topOutfits.length}`;
+
+      document.getElementById('outfit-reasons').innerHTML = current.reasons
+        .map(r => `<span class="text-[11px] font-medium bg-white dark:bg-[#18181D] text-[#1D1D1F] dark:text-white border border-black/[0.06] dark:border-white/[0.08] px-2.5 py-1 rounded-full shadow-2xs">${r}</span>`)
+        .join('');
+
+      const stage = document.getElementById('mannequin-stage');
+      const upperItems = [
+        { slot: 'base', label: 'Base', item: base },
+        { slot: 'mid', label: 'Strato 2', item: mid },
+        { slot: 'outer', label: 'Esterno', item: outer }
+      ].filter(x => x.item);
+
+      const upperHTML = `
+        <div class="w-full flex items-center justify-center gap-2 sm:gap-4 flex-wrap">
+          ${upperItems.map(entry => `
+            <div onclick="openSlotPicker('${entry.slot}')" class="cursor-pointer group flex flex-col items-center p-2.5 rounded-2xl transition-all ${lockedSlots[entry.slot] ? 'bg-[#0071E3]/10 ring-1 ring-[#0071E3]/40' : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'}">
+              <div class="relative">
+                ${getGarmentSVG(entry.item, 'w-20 h-20 sm:w-24 sm:h-24')}
+                ${lockedSlots[entry.slot] ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#0071E3] text-white text-[10px] flex items-center justify-center shadow-xs">🔒</span>' : ''}
+              </div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#86868B] mt-1">${entry.label} ▾</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const bottomHTML = `
+        <div onclick="openSlotPicker('bottom')" class="cursor-pointer flex flex-col items-center p-2.5 rounded-2xl transition-all ${lockedSlots.bottom ? 'bg-[#0071E3]/10 ring-1 ring-[#0071E3]/40' : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'}">
+          <div class="relative">
+            ${getGarmentSVG(bottom, 'w-24 h-24 sm:w-28 sm:h-28')}
+            ${lockedSlots.bottom ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#0071E3] text-white text-[10px] flex items-center justify-center shadow-xs">🔒</span>' : ''}
+          </div>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#86868B] mt-1">Bottom ▾</span>
+        </div>
+      `;
+
+      const shoesHTML = `
+        <div onclick="openSlotPicker('scarpe')" class="cursor-pointer flex flex-col items-center p-2 rounded-2xl transition-all ${lockedSlots.scarpe ? 'bg-[#0071E3]/10 ring-1 ring-[#0071E3]/40' : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'}">
+          <div class="relative">
+            ${getGarmentSVG(scarpe, 'w-16 h-16 sm:w-20 sm:h-20')}
+            ${lockedSlots.scarpe ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#0071E3] text-white text-[10px] flex items-center justify-center shadow-xs">🔒</span>' : ''}
+          </div>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#86868B] mt-0.5">Scarpe ▾</span>
+        </div>
+      `;
+
+      stage.innerHTML = upperHTML + bottomHTML + shoesHTML;
+
+      const slotList = [
+        { slot: 'outer', role: 'Capospalla', item: outer },
+        { slot: 'mid', role: 'Strato Caldo', item: mid },
+        { slot: 'base', role: 'Base', item: base },
+        { slot: 'bottom', role: 'Bottom', item: bottom },
+        { slot: 'scarpe', role: 'Calzature', item: scarpe }
+      ].filter(s => s.item);
+
+      document.getElementById('mannequin-inspector-list').innerHTML = slotList.map(({ slot, role, item }) => {
+        const isLocked = Boolean(lockedSlots[slot]);
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-2.5">
+            <div onclick="openPreviewModal('${item.id}')" class="cursor-pointer flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-11 h-11 rounded-xl bg-[#F5F5F7] dark:bg-[#111115] flex items-center justify-center shrink-0 p-1">
+                ${getGarmentSVG(item, 'w-9 h-9')}
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-[#86868B]">${role}</p>
+                <p class="text-[13px] font-semibold text-[#1D1D1F] dark:text-white truncate">${escapeHtml(item.nome)}</p>
+                <p class="text-[11px] text-[#86868B]">${escapeHtml(item.coloreNome)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openSlotPicker('${slot}')" class="px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white hover:bg-black/[0.08]">
+                Cambia
+              </button>
+              <button type="button" onclick="toggleLock('${slot}')" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-all ${isLocked ? 'bg-[#0071E3] text-white' : 'bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white'}">
+                ${isLocked ? '🔒' : 'Blocca'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('outfit-grid').innerHTML = slotList.map(({ slot, role, item }) => {
+        const isLocked = Boolean(lockedSlots[slot]);
+        return `
+          <div class="bg-white dark:bg-[#18181D] rounded-[24px] p-4 shadow-apple-sm border border-black/[0.04] dark:border-white/[0.07] flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B]">${role}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openSlotPicker('${slot}')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white">Cambia</button>
+                <button type="button" onclick="toggleLock('${slot}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${isLocked ? 'bg-[#0071E3] text-white' : 'bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white'}">
+                  ${isLocked ? '🔒' : 'Blocca'}
+                </button>
+              </div>
+            </div>
+            <div onclick="openPreviewModal('${item.id}')" class="cursor-pointer h-32 rounded-2xl bg-[#F5F5F7]/70 dark:bg-[#111115] flex items-center justify-center my-2 p-2">
+              ${getGarmentSVG(item, 'w-24 h-24')}
+            </div>
+            <div onclick="openPreviewModal('${item.id}')" class="cursor-pointer">
+              <h4 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-white leading-snug">${escapeHtml(item.nome)}</h4>
+              <p class="text-[12px] text-[#86868B] mt-0.5">${escapeHtml(item.coloreNome)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setOutfitViewMode(mode, shouldRender = true) {
+      outfitViewMode = mode;
+      const manBtn = document.getElementById('mode-mannequin');
+      const gridBtn = document.getElementById('mode-grid');
+      const manView = document.getElementById('outfit-mannequin-view');
+      const gridView = document.getElementById('outfit-grid');
+
+      const activeCls = 'px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-white dark:bg-[#2C2C34] text-[#1D1D1F] dark:text-white shadow-apple-pill flex items-center gap-1.5 transition-all';
+      const inactiveCls = 'px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white flex items-center gap-1.5 transition-all';
+
+      if (mode === 'mannequin') {
+        manBtn.className = activeCls;
+        gridBtn.className = inactiveCls;
+        manView.classList.remove('hidden');
+        gridView.classList.add('hidden');
+        gridView.classList.remove('grid');
+      } else {
+        gridBtn.className = activeCls;
+        manBtn.className = inactiveCls;
+        manView.classList.add('hidden');
+        gridView.classList.remove('hidden');
+        gridView.classList.add('grid');
+      }
+      if (shouldRender) renderCurrentOutfit();
+    }
+
+    function toggleLock(slot) {
+      if (topOutfits.length === 0) return;
+      const currentItem = topOutfits[currentOutfitIndex].items[slot];
+      if (!currentItem) return;
+
+      if (lockedSlots[slot] === currentItem.id) {
+        lockedSlots[slot] = null;
+        showToast('🔓', `${currentItem.nome} sbloccato`);
+      } else {
+        lockedSlots[slot] = currentItem.id;
+        showToast('🔒', `${currentItem.nome} bloccato`);
+      }
+      renderCurrentOutfit();
+    }
+
+    function unlockIncompatible() {
+      Object.keys(lockedSlots).forEach(slot => {
+        const id = lockedSlots[slot];
+        if (!id) return;
+        const item = wardrobe.find(w => w.id === id);
+        if (!item || !item.pulito || !item.stagioni.includes(currentSeason) || !item.occasioni.includes(currentOccasion)) {
+          lockedSlots[slot] = null;
+        }
+      });
+      generateOutfits();
+      showToast('✓', 'Capi incompatibili sbloccati');
+    }
+
+    function regenerateOutfit() {
+      if (topOutfits.length > 1) {
+        currentOutfitIndex = (currentOutfitIndex + 1) % topOutfits.length;
+        renderCurrentOutfit();
+      } else {
+        generateOutfits();
+      }
+    }
+
+    function wearOutfitToday() {
+      if (topOutfits.length === 0) return;
+      const items = Object.values(topOutfits[currentOutfitIndex].items).filter(Boolean);
+      const now = Date.now();
+      items.forEach(outfitItem => {
+        const target = wardrobe.find(w => w.id === outfitItem.id);
+        if (target) {
+          target.ultimoUtilizzo = now;
+          target.utilizziCount = (target.utilizziCount || 0) + 1;
+        }
+      });
+      saveWardrobe();
+      showToast('✓', 'Outfit registrato per oggi');
+    }
+
+    // =========================================================================
+    // 7. SCELTA MANUALE SLOT SUL MANICHINO
+    // =========================================================================
+    function openSlotPicker(slot) {
+      if (topOutfits.length === 0) return;
+      const titles = { base: 'Scegli Base (Strato 1)', mid: 'Scegli Maglione / Felpa', outer: 'Scegli Capospalla', bottom: 'Scegli Pantaloni', scarpe: 'Scegli Scarpe' };
+      document.getElementById('slot-picker-title').textContent = titles[slot] || 'Scegli capo';
+
+      const candidates = wardrobe.filter(i => i.categoria === slot && i.pulito);
+      const currentItem = topOutfits[currentOutfitIndex].items[slot];
+      const list = document.getElementById('slot-picker-list');
+
+      let html = '';
+      if ((slot === 'mid' || slot === 'outer') && currentItem) {
+        html += `
+          <button type="button" onclick="selectManualSlotItem('${slot}', null)" class="w-full p-2.5 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 text-[12px] font-semibold text-left flex items-center justify-between">
+            <span>✕ Rimuovi questo strato dall'outfit</span>
+          </button>
+        `;
+      }
+
+      if (candidates.length === 0) {
+        html += `<p class="text-[13px] text-[#86868B] py-4 text-center">Nessun capo disponibile in questa categoria.</p>`;
+      } else {
+        html += candidates.map(item => {
+          const isCurrent = currentItem && currentItem.id === item.id;
+          return `
+            <button type="button" onclick="selectManualSlotItem('${slot}', '${item.id}')" class="w-full p-2.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all ${isCurrent ? 'bg-[#0071E3]/10 border-[#0071E3]' : 'bg-[#F5F5F7] dark:bg-[#111115] border-transparent hover:border-black/15'}">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-white dark:bg-[#18181D] flex items-center justify-center shrink-0 p-1">
+                  ${getGarmentSVG(item, 'w-9 h-9')}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[13px] font-semibold text-[#1D1D1F] dark:text-white truncate">${escapeHtml(item.nome)}</p>
+                  <p class="text-[11px] text-[#86868B]">${escapeHtml(item.coloreNome)} · ${item.stagioni.map(capitalize).join(', ')}</p>
+                </div>
+              </div>
+              ${isCurrent ? '<span class="text-[11px] font-semibold text-[#0071E3] shrink-0">Attuale</span>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      list.innerHTML = html;
+      const modal = document.getElementById('slot-picker-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSlotPicker() {
+      const modal = document.getElementById('slot-picker-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectManualSlotItem(slot, itemId) {
+      if (topOutfits.length === 0) return;
+      const current = topOutfits[currentOutfitIndex];
+      if (!itemId) {
+        current.items[slot] = null;
+        lockedSlots[slot] = null;
+      } else {
+        const chosen = wardrobe.find(w => w.id === itemId);
+        if (chosen) {
+          current.items[slot] = chosen;
+          lockedSlots[slot] = chosen.id;
+        }
+      }
+      const rescored = scoreOutfit(current.items);
+      current.score = rescored.score;
+      current.reasons = rescored.reasons;
+      closeSlotPicker();
+      renderCurrentOutfit();
+      showToast('✓', 'Outfit aggiornato');
+    }
+
+    // =========================================================================
+    // 8. LOOKBOOK (SALVA E RICHIAMA OUTFIT PREFERITI)
+    // =========================================================================
+    function openSaveOutfitModal() {
+      if (topOutfits.length === 0) return;
+      document.getElementById('lookbook-name-input').value = '';
+      const modal = document.getElementById('save-outfit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('lookbook-name-input').focus(), 80);
+    }
+
+    function closeSaveOutfitModal() {
+      const modal = document.getElementById('save-outfit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSaveOutfitToLookbook(event) {
+      event.preventDefault();
+      if (topOutfits.length === 0) return;
+      const nome = document.getElementById('lookbook-name-input').value.trim();
+      if (!nome) return;
+
+      const cur = topOutfits[currentOutfitIndex].items;
+      lookbook.unshift({
+        id: 'lb_' + Date.now(),
+        nome,
+        occasione: currentOccasion,
+        stagione: currentSeason,
+        createdAt: Date.now(),
+        itemIds: {
+          base: cur.base ? cur.base.id : null,
+          mid: cur.mid ? cur.mid.id : null,
+          bottom: cur.bottom ? cur.bottom.id : null,
+          outer: cur.outer ? cur.outer.id : null,
+          scarpe: cur.scarpe ? cur.scarpe.id : null
+        }
+      });
+
+      saveLookbook();
+      closeSaveOutfitModal();
+      showToast('🔖', `"${nome}" salvato nel Lookbook`);
+    }
+
+    function renderLookbook() {
+      const grid = document.getElementById('lookbook-grid');
+      if (lookbook.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-[#18181D] rounded-[28px] p-8 text-center shadow-apple-sm border border-black/[0.04] dark:border-white/[0.07] space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-[#F5F5F7] dark:bg-[#24242C] mx-auto flex items-center justify-center text-xl">🔖</div>
+            <h3 class="font-semibold text-[16px] text-[#1D1D1F] dark:text-white">Nessun outfit salvato nel Lookbook</h3>
+            <p class="text-[13px] text-[#86868B] max-w-md mx-auto">Quando trovi un abbinamento che ti piace, tocca <strong>Salva outfit</strong> nella schermata principale.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = lookbook.map(entry => {
+        const items = ['outer', 'mid', 'base', 'bottom', 'scarpe']
+          .map(slot => wardrobe.find(w => w.id === entry.itemIds[slot]))
+          .filter(Boolean);
+
+        return `
+          <div class="bg-white dark:bg-[#18181D] rounded-[24px] p-4 shadow-apple-sm border border-black/[0.04] dark:border-white/[0.07] flex flex-col justify-between space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-[16px] font-bold text-[#1D1D1F] dark:text-white">${escapeHtml(entry.nome)}</h4>
+                <p class="text-[11px] text-[#86868B] mt-0.5">${capitalize(entry.stagione)} · ${entry.occasione === 'tempo_libero' ? 'Tempo libero' : capitalize(entry.occasione)}</p>
+              </div>
+              <button type="button" onclick="deleteLookbookEntry('${entry.id}')" title="Elimina dal Lookbook" class="w-7 h-7 rounded-full hover:bg-red-50 dark:hover:bg-red-950/40 text-[#86868B] hover:text-red-600 flex items-center justify-center text-xs">
+                ✕
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2 px-2 rounded-2xl bg-[#F5F5F7] dark:bg-[#111115]">
+              ${items.map(it => `
+                <div onclick="openPreviewModal('${it.id}')" class="cursor-pointer w-16 h-16 rounded-xl bg-white dark:bg-[#18181D] flex items-center justify-center shrink-0 p-1.5 shadow-2xs">
+                  ${getGarmentSVG(it, 'w-12 h-12')}
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="loadLookbookOnMannequin('${entry.id}')" class="flex-1 py-2 px-3 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-[12px] font-semibold">
+                Carica sul Manichino
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadLookbookOnMannequin(lbId) {
+      const entry = lookbook.find(l => l.id === lbId);
+      if (!entry) return;
+
+      const items = {
+        base: wardrobe.find(w => w.id === entry.itemIds.base) || null,
+        mid: wardrobe.find(w => w.id === entry.itemIds.mid) || null,
+        bottom: wardrobe.find(w => w.id === entry.itemIds.bottom) || null,
+        outer: wardrobe.find(w => w.id === entry.itemIds.outer) || null,
+        scarpe: wardrobe.find(w => w.id === entry.itemIds.scarpe) || null
+      };
+
+      if (!items.base || !items.bottom || !items.scarpe) {
+        showToast('!', 'Alcuni capi di questo outfit sono stati eliminati');
+        return;
+      }
+
+      lockedSlots = {
+        base: items.base ? items.base.id : null,
+        mid: items.mid ? items.mid.id : null,
+        bottom: items.bottom ? items.bottom.id : null,
+        outer: items.outer ? items.outer.id : null,
+        scarpe: items.scarpe ? items.scarpe.id : null
+      };
+
+      const scored = scoreOutfit(items);
+      topOutfits.unshift({
+        key: 'lb_loaded_' + Date.now(),
+        items,
+        score: scored.score,
+        reasons: ['Dal Lookbook: ' + entry.nome, ...scored.reasons].slice(0, 3)
+      });
+      currentOutfitIndex = 0;
+      switchTab('home');
+      renderCurrentOutfit();
+      showToast('✓', `"${entry.nome}" caricato`);
+    }
+
+    function deleteLookbookEntry(lbId) {
+      lookbook = lookbook.filter(l => l.id !== lbId);
+      saveLookbook();
+      renderLookbook();
+      showToast('🗑️', 'Outfit rimosso dal Lookbook');
+    }
+
+    // =========================================================================
+    // 9. LIBRERIA, ANTEPRIMA CAPO, STATISTICHE E BACKUP JSON
+    // =========================================================================
+    function setLibrarySubView(sub) {
+      librarySubView = sub;
+      const itemsBtn = document.getElementById('lib-sub-items');
+      const statsBtn = document.getElementById('lib-sub-stats');
+      const itemsBox = document.getElementById('library-items-container');
+      const statsBox = document.getElementById('library-stats-container');
+
+      const activeCls = 'px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white dark:bg-[#2C2C34] text-[#1D1D1F] dark:text-white shadow-apple-pill transition-all';
+      const inactiveCls = 'px-4 py-1.5 rounded-full text-[12px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white transition-all';
+
+      if (sub === 'items') {
+        itemsBtn.className = activeCls;
+        statsBtn.className = inactiveCls;
+        itemsBox.classList.remove('hidden');
+        statsBox.classList.add('hidden');
+      } else {
+        statsBtn.className = activeCls;
+        itemsBtn.className = inactiveCls;
+        itemsBox.classList.add('hidden');
+        statsBox.classList.remove('hidden');
+        renderWardrobeStats();
+      }
+    }
+
+    function renderWardrobeStats() {
+      const container = document.getElementById('library-stats-container');
+      const total = wardrobe.length;
+      const available = wardrobe.filter(w => w.pulito).length;
+      const favorites = wardrobe.filter(w => w.preferito).length;
+      const withPhotos = wardrobe.filter(w => Boolean(w.fotoUrl)).length;
+
+      const byCategory = ['base', 'mid', 'bottom', 'outer', 'scarpe'].map(cat => ({
+        label: CATEGORY_LABELS[cat],
+        count: wardrobe.filter(w => w.categoria === cat).length
+      }));
+
+      const mostWorn = [...wardrobe]
+        .filter(w => (w.utilizziCount || 0) > 0)
+        .sort((a, b) => (b.utilizziCount || 0) - (a.utilizziCount || 0))
+        .slice(0, 4);
+
+      const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+      const now = Date.now();
+      const unworn = wardrobe.filter(w => !w.ultimoUtilizzo || (now - w.ultimoUtilizzo) > thirtyDays).slice(0, 6);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white dark:bg-[#18181D] rounded-2xl p-4 border border-black/[0.04] dark:border-white/[0.07]">
+            <span class="text-[11px] uppercase font-semibold text-[#86868B]">Totale Capi</span>
+            <p class="text-[24px] font-bold text-[#1D1D1F] dark:text-white mt-1">${total}</p>
+          </div>
+          <div class="bg-white dark:bg-[#18181D] rounded-2xl p-4 border border-black/[0.04] dark:border-white/[0.07]">
+            <span class="text-[11px] uppercase font-semibold text-[#86868B]">Disponibili</span>
+            <p class="text-[24px] font-bold text-emerald-600 dark:text-emerald-400 mt-1">${available}</p>
+          </div>
+          <div class="bg-white dark:bg-[#18181D] rounded-2xl p-4 border border-black/[0.04] dark:border-white/[0.07]">
+            <span class="text-[11px] uppercase font-semibold text-[#86868B]">Preferiti</span>
+            <p class="text-[24px] font-bold text-[#1D1D1F] dark:text-white mt-1">${favorites}</p>
+          </div>
+          <div class="bg-white dark:bg-[#18181D] rounded-2xl p-4 border border-black/[0.04] dark:border-white/[0.07]">
+            <span class="text-[11px] uppercase font-semibold text-[#86868B]">Con Foto Reale</span>
+            <p class="text-[24px] font-bold text-[#0071E3] mt-1">${withPhotos}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-[#18181D] rounded-[24px] p-5 border border-black/[0.04] dark:border-white/[0.07] space-y-3">
+            <h4 class="text-[14px] font-bold text-[#1D1D1F] dark:text-white">Distribuzione per Categoria</h4>
+            <div class="space-y-2.5">
+              ${byCategory.map(c => {
+                const pct = total > 0 ? Math.round((c.count / total) * 100) : 0;
+                return `
+                  <div>
+                    <div class="flex justify-between text-[12px] mb-1">
+                      <span class="font-medium text-[#1D1D1F] dark:text-white">${c.label}</span>
+                      <span class="text-[#86868B]">${c.count} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#F5F5F7] dark:bg-[#111115] overflow-hidden">
+                      <div class="h-full rounded-full bg-[#0071E3]" style="width: ${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-[#18181D] rounded-[24px] p-5 border border-black/[0.04] dark:border-white/[0.07] space-y-3">
+            <h4 class="text-[14px] font-bold text-[#1D1D1F] dark:text-white">Capi più indossati</h4>
+            ${mostWorn.length === 0
+              ? '<p class="text-[12px] text-[#86868B]">Premi "Indossa oggi" sugli outfit per tracciare i capi più usati.</p>'
+              : `<div class="space-y-2">${mostWorn.map(m => `
+                  <div class="flex items-center justify-between text-[12px] py-1 border-b border-black/[0.05] dark:border-white/[0.06] last:border-0">
+                    <span class="font-medium text-[#1D1D1F] dark:text-white truncate pr-2">${escapeHtml(m.nome)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#0071E3]/10 text-[#0071E3] font-semibold shrink-0">${m.utilizziCount}x</span>
+                  </div>
+                `).join('')}</div>`
+            }
+            <div class="pt-2 border-t border-black/[0.05] dark:border-white/[0.06]">
+              <h5 class="text-[12px] font-semibold text-[#86868B] mb-1.5">Fermi da oltre 30 giorni (${unworn.length})</h5>
+              <div class="flex flex-wrap gap-1.5">
+                ${unworn.map(u => `<span onclick="openPreviewModal('${u.id}')" class="cursor-pointer text-[11px] px-2.5 py-1 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[#1D1D1F] dark:text-white">${escapeHtml(u.nome)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        app: 'Armadio PWA',
+        exportedAt: new Date().toISOString(),
+        wardrobe,
+        lookbook
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `armadio-backup-${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️', 'Backup JSON esportato');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedWardrobe = Array.isArray(parsed) ? parsed : parsed.wardrobe;
+          if (!Array.isArray(importedWardrobe) || importedWardrobe.length === 0) {
+            showToast('!', 'File backup non valido');
+            return;
+          }
+          wardrobe = importedWardrobe;
+          if (Array.isArray(parsed.lookbook)) lookbook = parsed.lookbook;
+          saveWardrobe();
+          saveLookbook();
+          renderLibrary();
+          renderLookbook();
+          generateOutfits();
+          showToast('✓', `Ripristinati ${wardrobe.length} capi`);
+        } catch (err) {
+          showToast('!', 'Errore nella lettura del file JSON');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function renderLibraryFilterChips() {
+      const makeChips = (containerId, options, currentVal, key) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = options.map(opt => {
+          const active = opt.val === currentVal;
+          return `<button type="button" onclick="setLibFilter('${key}', '${opt.val}')" class="px-3 py-1 rounded-full text-[12px] font-medium shrink-0 transition-all ${active ? 'bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F]' : 'bg-[#F5F5F7] dark:bg-[#111115] text-[#1D1D1F] dark:text-white hover:bg-black/[0.08]'}">${opt.label}</button>`;
+        }).join('');
+      };
+
+      makeChips('filter-category-chips', [
+        { val: 'tutti', label: 'Tutti' },
+        { val: 'base', label: 'Base' },
+        { val: 'mid', label: 'Maglioni/Felpe' },
+        { val: 'bottom', label: 'Pantaloni' },
+        { val: 'outer', label: 'Capispalla' },
+        { val: 'scarpe', label: 'Scarpe' }
+      ], libFilters.categoria, 'categoria');
+
+      makeChips('filter-color-chips', [
+        { val: 'tutti', label: 'Tutti' },
+        { val: 'neutro_scuro', label: 'Neutri Scuri' },
+        { val: 'neutro_chiaro', label: 'Neutri Chiari' },
+        { val: 'accento', label: 'Colorati' }
+      ], libFilters.colore, 'colore');
+
+      makeChips('filter-season-chips', [
+        { val: 'tutte', label: 'Tutte' },
+        { val: 'primavera', label: 'Primavera' },
+        { val: 'estate', label: 'Estate' },
+        { val: 'autunno', label: 'Autunno' },
+        { val: 'inverno', label: 'Inverno' }
+      ], libFilters.stagione, 'stagione');
+
+      makeChips('filter-occasion-chips', [
+        { val: 'tutte', label: 'Tutte' },
+        { val: 'lavoro', label: 'Lavoro' },
+        { val: 'tempo_libero', label: 'Tempo libero' },
+        { val: 'sera', label: 'Sera' }
+      ], libFilters.occasion, 'occasion');
+
+      makeChips('filter-status-chips', [
+        { val: 'tutti', label: 'Tutti' },
+        { val: 'puliti', label: 'Disponibili' },
+        { val: 'lavanderia', label: 'In lavanderia' },
+        { val: 'preferiti', label: 'Preferiti' }
+      ], libFilters.stato, 'stato');
+    }
+
+    function setLibFilter(key, val) {
+      libFilters[key] = val;
+      renderLibraryFilterChips();
+      renderLibrary();
+    }
+
+    function resetLibraryFilters() {
+      libFilters = { categoria: 'tutti', colore: 'tutti', stagione: 'tutte', occasion: 'tutte', stato: 'tutti' };
+      document.getElementById('library-search').value = '';
+      renderLibraryFilterChips();
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      const query = (document.getElementById('library-search') ? document.getElementById('library-search').value : '').trim().toLowerCase();
+
+      const filtered = wardrobe.filter(item => {
+        if (query && !item.nome.toLowerCase().includes(query) && !item.coloreNome.toLowerCase().includes(query)) return false;
+        if (libFilters.categoria !== 'tutti' && item.categoria !== libFilters.categoria) return false;
+        if (libFilters.colore !== 'tutti' && item.coloreFamiglia !== libFilters.colore) return false;
+        if (libFilters.stagione !== 'tutte' && !item.stagioni.includes(libFilters.stagione)) return false;
+        if (libFilters.occasion !== 'tutte' && !item.occasioni.includes(libFilters.occasion)) return false;
+        if (libFilters.stato === 'puliti' && !item.pulito) return false;
+        if (libFilters.stato === 'lavanderia' && item.pulito) return false;
+        if (libFilters.stato === 'preferiti' && !item.preferito) return false;
+        return true;
+      });
+
+      document.getElementById('library-results-label').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'capo' : 'capi'}`;
+
+      const grid = document.getElementById('library-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-[#18181D] rounded-3xl p-8 text-center text-[14px] text-[#86868B]">Nessun capo trovato con i filtri attivi.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white dark:bg-[#18181D] rounded-[22px] p-3.5 shadow-apple-sm border border-black/[0.04] dark:border-white/[0.07] flex flex-col justify-between transition-all ${!item.pulito ? 'opacity-65' : ''}">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F5F5F7] dark:bg-[#111115] text-[#86868B] truncate max-w-[90px]">${escapeHtml(item.coloreNome)}</span>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button type="button" onclick="toggleFavorite('${item.id}')" title="Preferito" class="w-7 h-7 rounded-full hover:bg-[#F5F5F7] dark:hover:bg-[#25252E] flex items-center justify-center text-sm">
+                  ${item.preferito ? '❤️' : '🤍'}
+                </button>
+                <button type="button" onclick="openEditModal('${item.id}')" title="Modifica capo" class="w-7 h-7 rounded-full hover:bg-[#F5F5F7] dark:hover:bg-[#25252E] text-[#86868B] hover:text-[#0071E3] flex items-center justify-center text-xs">
+                  ✏️
+                </button>
+                <button type="button" onclick="requestDeleteGarment('${item.id}')" title="Elimina capo" class="w-7 h-7 rounded-full hover:bg-red-50 dark:hover:bg-red-950/40 text-[#86868B] hover:text-red-600 flex items-center justify-center transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div onclick="openPreviewModal('${item.id}')" class="cursor-pointer group">
+              <div class="h-28 rounded-2xl bg-[#F5F5F7]/80 dark:bg-[#111115] flex items-center justify-center p-2 mb-2.5 group-hover:scale-[1.02] transition-transform">
+                ${getGarmentSVG(item, 'w-20 h-20')}
+              </div>
+              <h4 class="text-[13px] font-semibold text-[#1D1D1F] dark:text-white leading-snug line-clamp-2 group-hover:text-[#0071E3] transition-colors">${escapeHtml(item.nome)}</h4>
+              <p class="text-[11px] text-[#86868B] mt-1">${item.stagioni.map(capitalize).join(' · ')}</p>
+            </div>
+          </div>
+
+          <div class="pt-3 mt-3 border-t border-black/[0.05] dark:border-white/[0.07] flex items-center justify-between">
+            <button type="button" onclick="toggleLaundry('${item.id}')" class="w-full py-1.5 rounded-full text-[11px] font-semibold transition-colors ${item.pulito ? 'bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white hover:bg-black/[0.08]' : 'bg-amber-100 text-amber-900'}">
+              ${item.pulito ? '✓ Disponibile' : '🧺 In lavanderia'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 10. MODALE ANTEPRIMA CAPO DETTAGLIATA
+    // =========================================================================
+    function openPreviewModal(id) {
+      const item = wardrobe.find(w => w.id === id);
+      if (!item) return;
+      previewGarmentId = id;
+      previewCheckerBg = false;
+
+      document.getElementById('prev-category-badge').textContent = CATEGORY_LABELS[item.categoria] || capitalize(item.categoria);
+      document.getElementById('prev-title').textContent = item.nome;
+      document.getElementById('prev-color-dot').style.backgroundColor = item.hex || '#334155';
+      document.getElementById('prev-color-name').textContent = item.coloreNome;
+      document.getElementById('prev-formality').textContent = `${FORMALITY_LABELS[item.formalita] || 'Casual'} · ${item.utilizziCount || 0} usi`;
+
+      const stage = document.getElementById('prev-image-stage');
+      const bgBtn = document.getElementById('prev-bg-toggle');
+      stage.className = 'h-64 sm:h-72 rounded-[22px] bg-[#F5F5F7] dark:bg-[#111115] border border-black/[0.05] dark:border-white/[0.07] flex items-center justify-center p-4 overflow-hidden';
+
+      if (item.fotoUrl) {
+        stage.innerHTML = `<img src="${item.fotoUrl}" alt="${escapeHtml(item.nome)}" class="max-h-full max-w-full object-contain drop-shadow-md" />`;
+        bgBtn.classList.remove('hidden');
+        bgBtn.textContent = 'Sfondo griglia';
+      } else {
+        stage.innerHTML = getGarmentSVG(item, 'w-44 h-44');
+        bgBtn.classList.add('hidden');
+      }
+
+      document.getElementById('prev-seasons-row').innerHTML =
+        `<span class="text-[#86868B] font-medium mr-1">Stagioni:</span>` +
+        item.stagioni.map(s => `<span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white font-medium">${capitalize(s)}</span>`).join('');
+
+      document.getElementById('prev-occasions-row').innerHTML =
+        `<span class="text-[#86868B] font-medium mr-1">Occasioni:</span>` +
+        item.occasioni.map(o => `<span class="px-2.5 py-0.5 rounded-full bg-[#0071E3]/10 text-[#0071E3] font-medium">${o === 'tempo_libero' ? 'Tempo libero' : capitalize(o)}</span>`).join('');
+
+      refreshPreviewActionButtons(item);
+
+      const modal = document.getElementById('preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function refreshPreviewActionButtons(item) {
+      document.getElementById('prev-fav-btn').innerHTML = item.preferito ? '❤️ Nei preferiti' : '🤍 Aggiungi ai preferiti';
+      const laundryBtn = document.getElementById('prev-laundry-btn');
+      laundryBtn.innerHTML = item.pulito ? '✓ Disponibile' : '🧺 In lavanderia';
+      laundryBtn.className = item.pulito
+        ? 'py-2.5 px-3 rounded-full bg-[#F5F5F7] dark:bg-[#25252E] text-[#1D1D1F] dark:text-white text-[12px] font-semibold flex items-center justify-center gap-1.5'
+        : 'py-2.5 px-3 rounded-full bg-amber-100 text-amber-900 text-[12px] font-semibold flex items-center justify-center gap-1.5';
+    }
+
+    function togglePreviewBg() {
+      previewCheckerBg = !previewCheckerBg;
+      const stage = document.getElementById('prev-image-stage');
+      const bgBtn = document.getElementById('prev-bg-toggle');
+      if (previewCheckerBg) {
+        stage.className = 'h-64 sm:h-72 rounded-[22px] bg-checkerboard border border-black/[0.08] flex items-center justify-center p-4 overflow-hidden';
+        bgBtn.textContent = 'Sfondo neutro';
+      } else {
+        stage.className = 'h-64 sm:h-72 rounded-[22px] bg-[#F5F5F7] dark:bg-[#111115] border border-black/[0.05] dark:border-white/[0.07] flex items-center justify-center p-4 overflow-hidden';
+        bgBtn.textContent = 'Sfondo griglia';
+      }
+    }
+
+    function closePreviewModal() {
+      previewGarmentId = null;
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleFavoriteFromPreview() {
+      if (!previewGarmentId) return;
+      toggleFavorite(previewGarmentId);
+      const item = wardrobe.find(w => w.id === previewGarmentId);
+      if (item) refreshPreviewActionButtons(item);
+    }
+
+    function toggleLaundryFromPreview() {
+      if (!previewGarmentId) return;
+      toggleLaundry(previewGarmentId);
+      const item = wardrobe.find(w => w.id === previewGarmentId);
+      if (item) refreshPreviewActionButtons(item);
+    }
+
+    function editGarmentFromPreview() {
+      const id = previewGarmentId;
+      closePreviewModal();
+      if (id) openEditModal(id);
+    }
+
+    function deleteGarmentFromPreview() {
+      const id = previewGarmentId;
+      closePreviewModal();
+      if (id) requestDeleteGarment(id);
+    }
+
+    function toggleFavorite(id) {
+      const item = wardrobe.find(w => w.id === id);
+      if (!item) return;
+      item.preferito = !item.preferito;
+      saveWardrobe();
+      renderLibrary();
+    }
+
+    function toggleLaundry(id) {
+      const item = wardrobe.find(w => w.id === id);
+      if (!item) return;
+      item.pulito = !item.pulito;
+      if (!item.pulito) {
+        Object.keys(lockedSlots).forEach(slot => {
+          if (lockedSlots[slot] === id) lockedSlots[slot] = null;
+        });
+      }
+      saveWardrobe();
+      renderLibrary();
+      generateOutfits();
+      showToast(item.pulito ? '✓' : '🧺', item.pulito ? 'Capo di nuovo disponibile' : 'Spostato in lavanderia');
+    }
+
+    function requestDeleteGarment(id) {
+      const item = wardrobe.find(w => w.id === id);
+      if (!item) return;
+      pendingDeleteId = id;
+      document.getElementById('delete-modal-name').textContent = `Vuoi eliminare "${item.nome}" dal tuo armadio?`;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmDeleteGarment() {
+      if (!pendingDeleteId) return;
+      const removed = wardrobe.find(w => w.id === pendingDeleteId);
+      wardrobe = wardrobe.filter(w => w.id !== pendingDeleteId);
+
+      Object.keys(lockedSlots).forEach(slot => {
+        if (lockedSlots[slot] === pendingDeleteId) lockedSlots[slot] = null;
+      });
+
+      saveWardrobe();
+      closeDeleteModal();
+      renderLibrary();
+      generateOutfits();
+      if (removed) showToast('🗑️', `"${removed.nome}" eliminato`);
+    }
+
+    // =========================================================================
+    // 11. AGGIUNGI / MODIFICA CAPO + SCONTORNO CIE LAB + AUTO-COLORE
+    // =========================================================================
+    const SUBTYPES_BY_CATEGORY = {
+      base: [
+        { val: 'tshirt', label: 'T-shirt' },
+        { val: 'camicia', label: 'Camicia' },
+        { val: 'polo', label: 'Polo' },
+        { val: 'dolcevita', label: 'Dolcevita' }
+      ],
+      mid: [
+        { val: 'maglione', label: 'Maglione' },
+        { val: 'cardigan', label: 'Cardigan' },
+        { val: 'felpa_cappuccio', label: 'Felpa con cappuccio' }
+      ],
+      bottom: [
+        { val: 'chino', label: 'Pantaloni Chino' },
+        { val: 'jeans', label: 'Jeans' },
+        { val: 'sartoriale', label: 'Pantalone Sartoriale' },
+        { val: 'shorts', label: 'Bermuda / Shorts' },
+        { val: 'tuta', label: 'Joggers / Tuta' }
+      ],
+      outer: [
+        { val: 'cappotto', label: 'Cappotto' },
+        { val: 'piumino', label: 'Piumino' },
+        { val: 'giacca', label: 'Giacca / Overshirt' }
+      ],
+      scarpe: [
+        { val: 'sneakers', label: 'Sneakers' },
+        { val: 'stivaletti', label: 'Stivaletti / Boots' },
+        { val: 'mocassini', label: 'Mocassini' }
+      ]
+    };
+
+    const FASHION_COLOR_PALETTE = [
+      { name: 'Bianco Ottico', hex: '#FFFFFF', famiglia: 'neutro_chiaro' },
+      { name: 'Bianco Panna', hex: '#F5F5DC', famiglia: 'neutro_chiaro' },
+      { name: 'Grigio Perla', hex: '#CBD5E1', famiglia: 'neutro_chiaro' },
+      { name: 'Grigio Melange', hex: '#94A3B8', famiglia: 'neutro_chiaro' },
+      { name: 'Grigio Antracite', hex: '#334155', famiglia: 'neutro_scuro' },
+      { name: 'Nero', hex: '#18181B', famiglia: 'neutro_scuro' },
+      { name: 'Blu Navy', hex: '#1E3A5F', famiglia: 'neutro_scuro' },
+      { name: 'Blu Notte', hex: '#0F172A', famiglia: 'neutro_scuro' },
+      { name: 'Blu Indigo', hex: '#1E293B', famiglia: 'neutro_scuro' },
+      { name: 'Azzurro Cielo', hex: '#7DD3FC', famiglia: 'neutro_chiaro' },
+      { name: 'Blu Elettrico', hex: '#2563EB', famiglia: 'accento' },
+      { name: 'Beige Sabbia', hex: '#E5DEC9', famiglia: 'neutro_chiaro' },
+      { name: 'Cammello', hex: '#C29B61', famiglia: 'neutro_chiaro' },
+      { name: 'Tortora', hex: '#A89F91', famiglia: 'neutro_chiaro' },
+      { name: 'Marrone Cuoio', hex: '#78350F', famiglia: 'neutro_scuro' },
+      { name: 'Marrone Scuro', hex: '#4A3222', famiglia: 'neutro_scuro' },
+      { name: 'Bordeaux', hex: '#7F1D1D', famiglia: 'accento' },
+      { name: 'Rosso Rubino', hex: '#DC2626', famiglia: 'accento' },
+      { name: 'Terracotta', hex: '#C2410C', famiglia: 'accento' },
+      { name: 'Rosa Cipria', hex: '#FBCFE8', famiglia: 'neutro_chiaro' },
+      { name: 'Verde Salvia', hex: '#7C9082', famiglia: 'accento' },
+      { name: 'Verde Oliva', hex: '#3F4E3C', famiglia: 'accento' },
+      { name: 'Verde Bosco', hex: '#14532D', famiglia: 'accento' },
+      { name: 'Giallo Senape', hex: '#CA8A04', famiglia: 'accento' },
+      { name: 'Viola Prugna', hex: '#581C87', famiglia: 'accento' }
+    ];
+
+    function rgbToLab(r, g, b) {
+      let sr = r / 255, sg = g / 255, sb = b / 255;
+      sr = sr > 0.04045 ? Math.pow((sr + 0.055) / 1.055, 2.4) : sr / 12.92;
+      sg = sg > 0.04045 ? Math.pow((sg + 0.055) / 1.055, 2.4) : sg / 12.92;
+      sb = sb > 0.04045 ? Math.pow((sb + 0.055) / 1.055, 2.4) : sb / 12.92;
+
+      const x = (sr * 0.4124 + sg * 0.3576 + sb * 0.1805) / 0.95047;
+      const y = (sr * 0.2126 + sg * 0.7152 + sb * 0.0722) / 1.00000;
+      const z = (sr * 0.0193 + sg * 0.1192 + sb * 0.9505) / 1.08883;
+
+      const fx = x > 0.008856 ? Math.cbrt(x) : (7.787 * x) + 16 / 116;
+      const fy = y > 0.008856 ? Math.cbrt(y) : (7.787 * y) + 16 / 116;
+      const fz = z > 0.008856 ? Math.cbrt(z) : (7.787 * z) + 16 / 116;
+
+      return [(116 * fy) - 16, 500 * (fx - fy), 200 * (fy - fz)];
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      return [
+        parseInt(clean.substring(0, 2), 16),
+        parseInt(clean.substring(2, 4), 16),
+        parseInt(clean.substring(4, 6), 16)
+      ];
+    }
+
+    function rgbToHex(r, g, b) {
+      const toH = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+      return `#${toH(r)}${toH(g)}${toH(b)}`.toUpperCase();
+    }
+
+    function matchClosestFashionColor(r, g, b) {
+      const lab1 = rgbToLab(r, g, b);
+      let best = FASHION_COLOR_PALETTE[0];
+      let minDist = Infinity;
+      FASHION_COLOR_PALETTE.forEach(entry => {
+        const [pr, pg, pb] = hexToRgb(entry.hex);
+        const lab2 = rgbToLab(pr, pg, pb);
+        const d = Math.hypot(lab1[0] - lab2[0], lab1[1] - lab2[1], lab1[2] - lab2[2]);
+        if (d < minDist) {
+          minDist = d;
+          best = entry;
+        }
+      });
+      return best;
+    }
+
+    function applyDetectedColor(r, g, b, notify = false) {
+      const hex = rgbToHex(r, g, b);
+      const matched = matchClosestFashionColor(r, g, b);
+      document.getElementById('form-hex').value = hex;
+      document.getElementById('form-colore-nome').value = matched.name;
+      document.getElementById('form-colore-famiglia').value = matched.famiglia;
+      document.getElementById('auto-color-badge').classList.remove('hidden');
+      if (notify) showToast('🎨', `Colore rilevato: ${matched.name}`);
+    }
+
+    function onManualHexChange(hex) {
+      const [r, g, b] = hexToRgb(hex);
+      const matched = matchClosestFashionColor(r, g, b);
+      document.getElementById('form-colore-nome').value = matched.name;
+      document.getElementById('form-colore-famiglia').value = matched.famiglia;
+      updatePreviewIcon();
+    }
+
+    function detectDominantColorFromCurrentPhoto(notify = false) {
+      const src = cutoutPhotoDataUrl || originalPhotoDataUrl;
+      if (!src) return;
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        const size = 96;
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
+
+        let rSum = 0, gSum = 0, bSum = 0, count = 0;
+        const margin = Math.round(size * 0.18);
+        for (let y = margin; y < size - margin; y++) {
+          for (let x = margin; x < size - margin; x++) {
+            const idx = (y * size + x) * 4;
+            if (data[idx + 3] > 210) {
+              rSum += data[idx];
+              gSum += data[idx + 1];
+              bSum += data[idx + 2];
+              count++;
+            }
+          }
+        }
+        if (count > 0) {
+          applyDetectedColor(rSum / count, gSum / count, bSum / count, notify);
+        }
+      };
+      img.src = src;
+    }
+
+    function toggleEyedropperMode() {
+      eyedropperActive = !eyedropperActive;
+      const btn = document.getElementById('btn-eyedropper');
+      const badge = document.getElementById('eyedropper-badge');
+      const box = document.getElementById('new-garment-preview');
+      if (eyedropperActive) {
+        btn.className = 'px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#0071E3] text-white';
+        badge.classList.remove('hidden');
+        box.classList.add('ring-2', 'ring-[#0071E3]', 'cursor-crosshair');
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-full text-[11px] font-medium bg-white dark:bg-[#25252E] text-[#1D1D1F] dark:text-white border border-black/[0.08]';
+        badge.classList.add('hidden');
+        box.classList.remove('ring-2', 'ring-[#0071E3]', 'cursor-crosshair');
+      }
+    }
+
+    function handlePreviewCanvasClick(event) {
+      if (!eyedropperActive || !tempUploadedPhoto) return;
+      const box = document.getElementById('new-garment-preview');
+      const rect = box.getBoundingClientRect();
+      const relX = (event.clientX - rect.left) / rect.width;
+      const relY = (event.clientY - rect.top) / rect.height;
+
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const px = Math.max(0, Math.min(img.width - 1, Math.round(relX * img.width)));
+        const py = Math.max(0, Math.min(img.height - 1, Math.round(relY * img.height)));
+        const pixel = ctx.getImageData(px, py, 1, 1).data;
+        if (pixel[3] > 30) {
+          applyDetectedColor(pixel[0], pixel[1], pixel[2], true);
+          toggleEyedropperMode();
+        } else {
+          showToast('!', 'Tocca un punto interno del capo');
+        }
+      };
+      img.src = tempUploadedPhoto;
+    }
+
+    function setCutoutBackdrop(type) {
+      cutoutBackdrop = type;
+      const box = document.getElementById('new-garment-preview');
+      const baseCls = 'w-32 h-32 rounded-2xl border border-black/[0.08] dark:border-white/[0.12] flex items-center justify-center overflow-hidden transition-all';
+      if (type === 'checker') box.className = `${baseCls} bg-checkerboard`;
+      else if (type === 'light') box.className = `${baseCls} bg-white`;
+      else box.className = `${baseCls} bg-[#18181D]`;
+
+      ['checker', 'light', 'dark'].forEach(k => {
+        const b = document.getElementById(`bg-chk-${k}`);
+        if (!b) return;
+        b.className = k === type
+          ? 'px-2 py-0.5 rounded-full font-semibold bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F]'
+          : 'px-2 py-0.5 rounded-full font-medium bg-white/80 dark:bg-[#25252E] text-[#86868B]';
+      });
+    }
+
+    function toggleAutoCropCutout() {
+      autoCropEnabled = !autoCropEnabled;
+      const btn = document.getElementById('btn-autocrop');
+      btn.textContent = autoCropEnabled ? '✂️ Auto-centra: ON' : '✂️ Auto-centra: OFF';
+      onCutoutSliderChange();
+    }
+
+    function onCutoutSliderChange() {
+      const tol = parseInt(document.getElementById('cutout-tolerance').value, 10);
+      const feather = parseInt(document.getElementById('cutout-feather').value, 10);
+      document.getElementById('cutout-tolerance-val').textContent = String(tol);
+      document.getElementById('cutout-feather-val').textContent = String(feather);
+      if (originalPhotoDataUrl) {
+        runAdvancedCutout(originalPhotoDataUrl, tol, feather, false);
+      }
+    }
+
+    function runAdvancedCutout(dataUrl, tolerance = 28, featherRadius = 2, runAutoColor = true) {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 720;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        const borderSamples = [];
+        for (let x = 0; x < w; x += 3) {
+          borderSamples.push([data[x * 4], data[x * 4 + 1], data[x * 4 + 2]]);
+          const bIdx = ((h - 1) * w + x) * 4;
+          borderSamples.push([data[bIdx], data[bIdx + 1], data[bIdx + 2]]);
+        }
+        for (let y = 0; y < h; y += 3) {
+          const lIdx = (y * w) * 4;
+          const rIdx = (y * w + (w - 1)) * 4;
+          borderSamples.push([data[lIdx], data[lIdx + 1], data[lIdx + 2]]);
+          borderSamples.push([data[rIdx], data[rIdx + 1], data[rIdx + 2]]);
+        }
+
+        const medianChannel = (ch) => {
+          const arr = borderSamples.map(s => s[ch]).sort((a, b) => a - b);
+          return arr[Math.floor(arr.length / 2)] || 240;
+        };
+        const bgLab = rgbToLab(medianChannel(0), medianChannel(1), medianChannel(2));
+
+        const visited = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let head = 0, tail = 0;
+        const hardThreshold = tolerance * 1.15;
+
+        const enqueueIfBg = (x, y) => {
+          const p = y * w + x;
+          if (visited[p]) return;
+          const idx = p * 4;
+          const pLab = rgbToLab(data[idx], data[idx + 1], data[idx + 2]);
+          const deltaE = Math.hypot(pLab[0] - bgLab[0], pLab[1] - bgLab[1], pLab[2] - bgLab[2]);
+          if (deltaE <= hardThreshold) {
+            visited[p] = 1;
+            queue[tail++] = p;
+          }
+        };
+
+        for (let x = 0; x < w; x++) { enqueueIfBg(x, 0); enqueueIfBg(x, h - 1); }
+        for (let y = 0; y < h; y++) { enqueueIfBg(0, y); enqueueIfBg(w - 1, y); }
+
+        while (head < tail) {
+          const p = queue[head++];
+          const x = p % w;
+          const y = (p - x) / w;
+          if (x > 0) enqueueIfBg(x - 1, y);
+          if (x < w - 1) enqueueIfBg(x + 1, y);
+          if (y > 0) enqueueIfBg(x, y - 1);
+          if (y < h - 1) enqueueIfBg(x, y + 1);
+        }
+
+        const alpha = new Float32Array(w * h);
+        for (let p = 0; p < w * h; p++) alpha[p] = visited[p] ? 0 : 255;
+
+        if (featherRadius > 0) {
+          const blurred = new Float32Array(alpha);
+          for (let pass = 0; pass < featherRadius; pass++) {
+            const prev = new Float32Array(blurred);
+            for (let y = 1; y < h - 1; y++) {
+              for (let x = 1; x < w - 1; x++) {
+                const p = y * w + x;
+                const avg = (
+                  prev[p] * 2 +
+                  prev[p - 1] + prev[p + 1] +
+                  prev[p - w] + prev[p + w]
+                ) / 6;
+                blurred[p] = avg;
+              }
+            }
+          }
+          for (let p = 0; p < w * h; p++) {
+            if (visited[p] && blurred[p] < 90) alpha[p] = 0;
+            else alpha[p] = blurred[p];
+          }
+        }
+
+        let minX = w, minY = h, maxX = 0, maxY = 0, opaquePixels = 0;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const p = y * w + x;
+            const a = Math.round(alpha[p]);
+            data[p * 4 + 3] = a;
+            if (a > 40) {
+              opaquePixels++;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+
+        let finalCanvas = canvas;
+        if (autoCropEnabled && opaquePixels > 100 && maxX > minX && maxY > minY) {
+          const cw = maxX - minX + 1;
+          const ch = maxY - minY + 1;
+          const pad = Math.round(Math.max(cw, ch) * 0.08);
+          const outW = cw + pad * 2;
+          const outH = ch + pad * 2;
+          finalCanvas = document.createElement('canvas');
+          finalCanvas.width = outW;
+          finalCanvas.height = outH;
+          finalCanvas.getContext('2d').drawImage(canvas, minX, minY, cw, ch, pad, pad, cw, ch);
+        }
+
+        cutoutPhotoDataUrl = finalCanvas.toDataURL('image/png');
+        setCutoutPreviewMode(true);
+        if (runAutoColor) detectDominantColorFromCurrentPhoto(false);
+      };
+      img.src = dataUrl;
+    }
+
+    function updateSubtypeOptions() {
+      const cat = document.getElementById('form-categoria').value;
+      const select = document.getElementById('form-sottotipo');
+      select.innerHTML = (SUBTYPES_BY_CATEGORY[cat] || [])
+        .map(opt => `<option value="${opt.val}">${opt.label}</option>`)
+        .join('');
+    }
+
+    function updatePreviewIcon() {
+      if (tempUploadedPhoto) return;
+      const sottotipo = document.getElementById('form-sottotipo').value || 'tshirt';
+      const hex = document.getElementById('form-hex').value || '#1E3A5F';
+      document.getElementById('new-garment-preview').innerHTML = getGarmentSVG({ sottotipo, hex }, 'w-20 h-20');
+    }
+
+    function openAddModal() {
+      editingGarmentId = null;
+      tempUploadedPhoto = null;
+      originalPhotoDataUrl = null;
+      cutoutPhotoDataUrl = null;
+      eyedropperActive = false;
+
+      document.getElementById('form-modal-title').textContent = 'Aggiungi Capo';
+      document.getElementById('form-modal-subtitle').textContent = 'Fotocamera Studio, scontorno bordi e colore automatico';
+      document.getElementById('form-submit-btn').textContent = "Salva nell'armadio";
+      document.getElementById('auto-color-badge').classList.add('hidden');
+      document.getElementById('cutout-controls').classList.add('hidden');
+      document.getElementById('btn-clear-photo').classList.add('hidden');
+      document.getElementById('cutout-tolerance').value = 28;
+      document.getElementById('cutout-tolerance-val').textContent = '28';
+      document.getElementById('cutout-feather').value = 2;
+      document.getElementById('cutout-feather-val').textContent = '2';
+
+      document.getElementById('add-garment-form').reset();
+      updateSubtypeOptions();
+      updatePreviewIcon();
+
+      const modal = document.getElementById('add-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openEditModal(id) {
+      const item = wardrobe.find(w => w.id === id);
+      if (!item) return;
+
+      editingGarmentId = id;
+      tempUploadedPhoto = item.fotoUrl || null;
+      originalPhotoDataUrl = item.fotoUrl || null;
+      cutoutPhotoDataUrl = item.fotoUrl || null;
+      eyedropperActive = false;
+
+      document.getElementById('form-modal-title').textContent = 'Modifica Capo';
+      document.getElementById('form-modal-subtitle').textContent = 'Aggiorna foto, colore o dettagli del capo';
+      document.getElementById('form-submit-btn').textContent = 'Salva modifiche';
+      document.getElementById('auto-color-badge').classList.add('hidden');
+
+      document.getElementById('form-nome').value = item.nome;
+      document.getElementById('form-categoria').value = item.categoria;
+      updateSubtypeOptions();
+      document.getElementById('form-sottotipo').value = item.sottotipo;
+      document.getElementById('form-hex').value = item.hex || '#1E3A5F';
+      document.getElementById('form-colore-nome').value = item.coloreNome || '';
+      document.getElementById('form-colore-famiglia').value = item.coloreFamiglia || 'neutro_scuro';
+      document.getElementById('form-formalita').value = String(item.formalita || 3);
+
+      document.querySelectorAll('#form-stagioni-chips input').forEach(cb => {
+        cb.checked = item.stagioni.includes(cb.value);
+      });
+      document.querySelectorAll('input[name="form-occasioni"]').forEach(cb => {
+        cb.checked = item.occasioni.includes(cb.value);
+      });
+
+      if (tempUploadedPhoto) {
+        document.getElementById('cutout-controls').classList.remove('hidden');
+        document.getElementById('btn-clear-photo').classList.remove('hidden');
+        document.getElementById('new-garment-preview').innerHTML = `<img src="${tempUploadedPhoto}" alt="Anteprima" class="w-full h-full object-contain" />`;
+      } else {
+        document.getElementById('cutout-controls').classList.add('hidden');
+        document.getElementById('btn-clear-photo').classList.add('hidden');
+        updatePreviewIcon();
+      }
+
+      const modal = document.getElementById('add-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddModal() {
+      editingGarmentId = null;
+      if (eyedropperActive) toggleEyedropperMode();
+      const modal = document.getElementById('add-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function clearUploadedPhoto() {
+      tempUploadedPhoto = null;
+      originalPhotoDataUrl = null;
+      cutoutPhotoDataUrl = null;
+      document.getElementById('cutout-controls').classList.add('hidden');
+      document.getElementById('btn-clear-photo').classList.add('hidden');
+      updatePreviewIcon();
+    }
+
+    function setCutoutPreviewMode(useCutout) {
+      const cutBtn = document.getElementById('toggle-cutout-btn');
+      const origBtn = document.getElementById('toggle-original-btn');
+      const activeCls = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#2C2C34] text-[#1D1D1F] dark:text-white shadow-apple-pill';
+      const inactiveCls = 'px-2.5 py-1 rounded-full text-[11px] font-medium text-[#86868B]';
+
+      if (useCutout) {
+        cutBtn.className = activeCls;
+        origBtn.className = inactiveCls;
+        tempUploadedPhoto = cutoutPhotoDataUrl || originalPhotoDataUrl;
+      } else {
+        origBtn.className = activeCls;
+        cutBtn.className = inactiveCls;
+        tempUploadedPhoto = originalPhotoDataUrl;
+      }
+      if (tempUploadedPhoto) {
+        document.getElementById('new-garment-preview').innerHTML = `<img src="${tempUploadedPhoto}" alt="Anteprima capo" class="w-full h-full object-contain" />`;
+      }
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        processIncomingImageDataUrl(e.target.result);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function processIncomingImageDataUrl(dataUrl) {
+      originalPhotoDataUrl = dataUrl;
+      document.getElementById('cutout-controls').classList.remove('hidden');
+      document.getElementById('btn-clear-photo').classList.remove('hidden');
+      const tol = parseInt(document.getElementById('cutout-tolerance').value, 10);
+      const feather = parseInt(document.getElementById('cutout-feather').value, 10);
+      runAdvancedCutout(originalPhotoDataUrl, tol, feather, true);
+    }
+
+    function handleSaveGarment(event) {
+      event.preventDefault();
+      const nome = document.getElementById('form-nome').value.trim();
+      const categoria = document.getElementById('form-categoria').value;
+      const sottotipo = document.getElementById('form-sottotipo').value;
+      const hex = document.getElementById('form-hex').value;
+      const coloreNome = document.getElementById('form-colore-nome').value.trim() || 'Personalizzato';
+      const coloreFamiglia = document.getElementById('form-colore-famiglia').value;
+      const formalita = parseInt(document.getElementById('form-formalita').value, 10);
+
+      const stagioni = Array.from(document.querySelectorAll('#form-stagioni-chips input:checked')).map(cb => cb.value);
+      const occasioni = Array.from(document.querySelectorAll('input[name="form-occasioni"]:checked')).map(cb => cb.value);
+
+      if (stagioni.length === 0) { showToast('!', 'Seleziona almeno una stagione'); return; }
+      if (occasioni.length === 0) { showToast('!', "Seleziona almeno un'occasione"); return; }
+
+      const stratoMap = { base: 1, mid: 2, outer: 3, bottom: 0, scarpe: 0 };
+
+      if (editingGarmentId) {
+        const idx = wardrobe.findIndex(w => w.id === editingGarmentId);
+        if (idx !== -1) {
+          wardrobe[idx] = {
+            ...wardrobe[idx],
+            nome,
+            categoria,
+            strato: stratoMap[categoria],
+            sottotipo,
+            coloreNome,
+            hex,
+            coloreFamiglia,
+            stagioni,
+            formalita,
+            occasioni,
+            fotoUrl: tempUploadedPhoto
+          };
+        }
+        saveWardrobe();
+        closeAddModal();
+        showToast('✓', `"${nome}" aggiornato`);
+      } else {
+        wardrobe.unshift({
+          id: 'capo_' + Date.now(),
+          nome,
+          categoria,
+          strato: stratoMap[categoria],
+          sottotipo,
+          coloreNome,
+          hex,
+          coloreFamiglia,
+          stagioni,
+          formalita,
+          occasioni,
+          pulito: true,
+          preferito: false,
+          ultimoUtilizzo: null,
+          utilizziCount: 0,
+          fotoUrl: tempUploadedPhoto
+        });
+        saveWardrobe();
+        closeAddModal();
+        showToast('✓', `"${nome}" aggiunto`);
+      }
+
+      renderLibrary();
+      generateOutfits();
+    }
+
+    // =========================================================================
+    // 12. CONTROLLI UI (TAB, OCCASIONE, STAGIONE, METEO)
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      const views = {
+        home: document.getElementById('view-home'),
+        lookbook: document.getElementById('view-lookbook'),
+        library: document.getElementById('view-library')
+      };
+      const dBtns = {
+        home: document.getElementById('nav-home-desktop'),
+        lookbook: document.getElementById('nav-lookbook-desktop'),
+        library: document.getElementById('nav-library-desktop')
+      };
+      const mBtns = {
+        home: document.getElementById('nav-home-mobile'),
+        lookbook: document.getElementById('nav-lookbook-mobile'),
+        library: document.getElementById('nav-library-mobile')
+      };
+
+      const dActive = 'px-3.5 py-1.5 rounded-[8px] text-[13px] font-semibold bg-white dark:bg-[#2C2C34] text-[#1D1D1F] dark:text-white shadow-apple-pill transition-all';
+      const dInactive = 'px-3.5 py-1.5 rounded-[8px] text-[13px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white transition-all';
+
+      ['home', 'lookbook', 'library'].forEach(key => {
+        if (key === tab) {
+          views[key].classList.remove('hidden');
+          dBtns[key].className = dActive;
+          mBtns[key].className = 'flex flex-col items-center gap-0.5 py-1 px-3 text-[#0071E3]';
+        } else {
+          views[key].classList.add('hidden');
+          dBtns[key].className = dInactive;
+          mBtns[key].className = 'flex flex-col items-center gap-0.5 py-1 px-3 text-[#86868B]';
+        }
+      });
+
+      if (tab === 'lookbook') renderLookbook();
+      if (tab === 'library') renderLibrary();
+    }
+
+    function setOccasion(occasion, isAuto = false) {
+      currentOccasion = occasion;
+      ['lavoro', 'tempo_libero', 'sera'].forEach(key => {
+        const btn = document.getElementById(`occ-${key}`);
+        if (btn) btn.className = (key === occasion ? 'seg-btn-active' : 'seg-btn') + ' py-2 text-center';
+      });
+      document.getElementById('auto-occasion-hint').textContent = isAuto ? 'Suggerita ora' : 'Selezionata';
+      generateOutfits();
+    }
+
+    function setSeason(season, isAuto = false) {
+      currentSeason = season;
+      isSeasonManual = !isAuto;
+
+      ['primavera', 'estate', 'autunno', 'inverno'].forEach(key => {
+        const btn = document.getElementById(`sea-${key}`);
+        if (btn) btn.className = (key === season ? 'seg-btn-sm-active' : 'seg-btn-sm') + ' py-2 text-center';
+      });
+
+      const badge = document.getElementById('season-mode-badge');
+      if (isAuto) {
+        badge.textContent = 'Automatica';
+        badge.className = 'text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold';
+      } else {
+        badge.textContent = 'Ripristina Auto';
+        badge.className = 'text-[11px] text-[#0071E3] font-semibold hover:underline';
+      }
+
+      if (currentWeather === 'auto') {
+        const seasonDefaultTemps = { inverno: '6°C', primavera: '18°C', estate: '29°C', autunno: '14°C' };
+        const seasonDefaultIcons = { inverno: '❄️', primavera: '🌤️', estate: '☀️', autunno: '🍂' };
+        document.getElementById('weather-icon-box').textContent = seasonDefaultIcons[currentSeason];
+        document.getElementById('weather-temp-display').textContent = seasonDefaultTemps[currentSeason];
+      }
+
+      updateHeaderSubtitle();
+      generateOutfits();
+    }
+
+    function restoreAutoSeason() {
+      currentWeather = 'auto';
+      setWeatherPreset('auto', false);
+      setSeason(getStagioneCorrente(new Date()), true);
+      showToast('📅', 'Stagione automatica ripristinata');
+    }
+
+    function setWeatherPreset(presetKey, shouldGenerate = true) {
+      currentWeather = presetKey;
+      const preset = WEATHER_PRESETS[presetKey] || WEATHER_PRESETS.auto;
+
+      Object.keys(WEATHER_PRESETS).forEach(key => {
+        const btn = document.getElementById(`w-${key}`);
+        if (!btn) return;
+        btn.className = key === presetKey
+          ? 'px-3 py-1.5 rounded-full text-[12px] font-semibold shrink-0 transition-all bg-white text-[#1D1D1F] shadow-apple-pill'
+          : 'px-3 py-1.5 rounded-full text-[12px] font-medium shrink-0 transition-all bg-white/10 text-white/85 hover:bg-white/20';
+      });
+
+      const seasonDefaultTemps = { inverno: '6°C', primavera: '18°C', estate: '29°C', autunno: '14°C' };
+      const seasonDefaultIcons = { inverno: '❄️', primavera: '🌤️', estate: '☀️', autunno: '🍂' };
+
+      document.getElementById('weather-icon-box').textContent = presetKey === 'auto' ? seasonDefaultIcons[currentSeason] : preset.icon;
+      document.getElementById('weather-temp-display').textContent = presetKey === 'auto' ? seasonDefaultTemps[currentSeason] : preset.temp;
+      document.getElementById('weather-title-display').textContent = preset.label;
+      document.getElementById('weather-advice-display').textContent = preset.advice;
+      document.getElementById('weather-badge').textContent = presetKey === 'auto' ? 'Auto' : 'Manuale';
+
+      if (preset.effectiveSeason) setSeason(preset.effectiveSeason, false);
+      else if (shouldGenerate) generateOutfits();
+    }
+
+    function updateHeaderSubtitle() {
+      const el = document.getElementById('header-date-season');
+      if (el) el.textContent = `${capitalize(currentSeason)} · ${formatItalianDate(new Date())}`;
+    }
+
+    // =========================================================================
+    // 14. PERSISTENZA & HELPER
+    // =========================================================================
+    function saveWardrobe() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wardrobe)); } catch (e) {}
+      updateCounts();
+    }
+
+    function loadWardrobe() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            wardrobe = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      wardrobe = JSON.parse(JSON.stringify(DEFAULT_WARDROBE));
+    }
+
+    function saveLookbook() {
+      try { localStorage.setItem(LOOKBOOK_KEY, JSON.stringify(lookbook)); } catch (e) {}
+      updateCounts();
+    }
+
+    function loadLookbook() {
+      try {
+        const saved = localStorage.getItem(LOOKBOOK_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) lookbook = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function updateCounts() {
+      const wCount = wardrobe.length;
+      const lCount = lookbook.length;
+      const ids = [
+        ['wardrobe-count-badge', wCount],
+        ['wardrobe-count-mobile', wCount],
+        ['lib-sub-count', wCount],
+        ['lookbook-count-badge', lCount],
+        ['lookbook-count-mobile', lCount]
+      ];
+      ids.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      });
+    }
+
+    function capitalize(str) {
+      return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(icon, message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 15. AVVIO SINCRONO IMMEDIATO + SERVICE WORKER
+    // =========================================================================
+    function initApp() {
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme) themeMode = savedTheme;
+      } catch (e) {}
+      applyTheme();
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          if (themeMode === 'auto') applyTheme();
+        });
+      }
+
+      const now = new Date();
+      const detectedSeason = getStagioneCorrente(now);
+      const smartOccasion = detectSmartOccasion(now);
+
+      currentSeason = detectedSeason;
+      updateHeaderSubtitle();
+
+      loadWardrobe();
+      loadLookbook();
+      updateCounts();
+      renderLibraryFilterChips();
+
+      setSeason(detectedSeason, true);
+      setWeatherPreset('auto', false);
+      setOccasion(smartOccasion, true);
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
